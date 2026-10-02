@@ -224,9 +224,26 @@
       font-size: 16px;
       color: var(--muted);
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 14px;
       animation: fadeUp 0.6s 0.3s ease both;
     }
+
+    /* ── Role ── */
+    .role {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+      text-align: center;
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s 0.32s ease both;
+      transition: color 0.2s ease;
+    }
+
+    .role span { color: var(--lime-text); }
+    .role:hover, .role:active { color: var(--lime-text); }
 
     /* ── Divider ── */
     .divider {
@@ -458,21 +475,32 @@
 
   <h1>Lorenzo<br><span>Zantedeschi</span></h1>
   <p class="subtitle">Scrivo di tennis, racconto storie.</p>
+  <a class="role" href="https://www.ace-cream.com/" target="_blank" rel="noopener">Head of Editorial Content <span>@ Ace Cream</span></a>
   <div class="divider"></div>
-  <p class="bio">Se a 19 anni non mi fossi rotto i legamenti della caviglia, ora sarei al Roland Garros (da spettatore, chiaro). In compenso, sono stato a Wimbledon.</p>
+  <p class="bio">Se a 19 anni non mi fossi rotto i legamenti della caviglia, ora sarei al Roland Garros (da spettatore, chiaro). In compenso, sono stato tre volte a Wimbledon.</p>
 
-  <!-- NEWSLETTER -->
-  <div class="section-label">Dove leggermi (newsletter)</div>
+  <!-- DOVE LEGGERMI -->
+  <div class="section-label">Dove leggermi</div>
   <div class="nl-grid">
     <a class="nl-card" href="https://www2.larena.it/newsletter/" target="_blank" rel="noopener">
       <div class="nl-icon">📰</div>
       <div class="nl-name">0–45</div>
-      <div class="nl-pub">L'Arena</div>
+      <div class="nl-pub">L'Arena<br>ogni martedì</div>
     </a>
     <a class="nl-card" href="https://veronicaacecream.substack.com" target="_blank" rel="noopener">
       <div class="nl-icon">🍦</div>
       <div class="nl-name">Veronica</div>
-      <div class="nl-pub">Ace Cream</div>
+      <div class="nl-pub">Ace Cream<br>ogni mercoledì</div>
+    </a>
+    <a class="nl-card" href="https://tiebreakfast.substack.com" target="_blank" rel="noopener">
+      <div class="nl-icon">☕️</div>
+      <div class="nl-name">Tie-Breakfast</div>
+      <div class="nl-pub">Ace Cream<br>Slam e Masters 1000</div>
+    </a>
+    <a class="nl-card" href="https://www.ace-cream.com/blog" target="_blank" rel="noopener">
+      <div class="nl-icon">🎾</div>
+      <div class="nl-name">Ace News</div>
+      <div class="nl-pub">Ace Cream<br>ogni giorno</div>
     </a>
     <a class="nl-card wide paused" href="https://www.tennisradar.it" target="_blank" rel="noopener">
       <div class="nl-icon tr-icon"><img src="https://lorenzozantedeschi.it/TENNIS-RADAR-LOGO-MICRO-GIALLO.png" alt="Tennis Radar" class="tr-logo"></div>
