@@ -1,10 +1,506 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0; url='https://www.larena.it/spazio-lettori/newsletter/0-45'" />
-    <link rel="icon" href="/favicon.png" type="image/png" />
-  </head>
-  <body>
-    <p>Reindirizzamento a <a href="https://www.larena.it/spazio-lettori/newsletter/0-45">0-45</a>...</p>
-  </body>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0-45, l’archivio · Lorenzo Zantedeschi</title>
+  <meta name="description" content="L’archivio di 0-45, la newsletter tennis di Lorenzo Zantedeschi per L’Arena: la cronaca del martedì e gli approfondimenti del Focus On, con numero, data e link alla newsletter originale.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="0-45, l’archivio">
+  <meta property="og:description" content="Il tennis con il prefisso di Verona: la cronaca del martedì e gli approfondimenti del sabato, numero per numero.">
+  <meta property="og:image" content="https://lorenzozantedeschi.it/img/anteprima-link.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://lorenzozantedeschi.it/0-45/">
+  <link rel="canonical" href="https://lorenzozantedeschi.it/0-45/">
+  <meta name="theme-color" content="#f3f2ec">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <base target="_blank">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <!-- Un link per carattere: con due f[] nella stessa richiesta Fontshare rende solo il primo. -->
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" rel="stylesheet">
+  <style>
+    /* lorenzozantedeschi.it/0-45/ · archivio di 0-45 e 0-45 Focus On. Stesso stile della home v4. */
+    :root{
+      --ink:#0b0d10;--ink-2:#13161b;
+      --paper:#f3f2ec;--crema:#f7f5ed;
+      --ball:#dcff3b;--fo-yellow:#dce400;
+      --z45-red:#a62d26;--terra:#d2592d;--grass:#1f6b3f;--court:#1f4fd8;--petrol:#0f4c5c;--slate:#343c52;
+      --display:'Clash Display','Arial Narrow',sans-serif;--text:'Satoshi',system-ui,sans-serif;
+      --ease:cubic-bezier(.22,1,.36,1);
+      --gutter:clamp(20px,4vw,64px);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+    html.lenis{height:auto}
+    .lenis.lenis-smooth{scroll-behavior:auto!important}
+    body{background:var(--paper);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%;height:auto}
+    ol,ul{list-style:none}
+    a{color:inherit;text-decoration:none}
+    ::selection{background:var(--ball);color:var(--ink)}
+    a,button{touch-action:manipulation}
+    :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+    .skip{position:fixed;left:12px;top:-64px;z-index:120;padding:10px 14px;border-radius:8px;background:var(--ink);color:var(--paper);font-weight:600;font-size:14px;transition:top .2s}
+    .skip:focus{top:12px}
+    #contenuto:focus{outline:none}
+    .display{font-family:var(--display);font-weight:600;line-height:.92;letter-spacing:-.02em}
+    [hidden]{display:none!important}
+
+    /* grana */
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+    /* cursore */
+    #cursor{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:12px;height:12px;border-radius:50%;background:#fff;mix-blend-mode:difference;display:none;opacity:0}
+    @media (hover:hover) and (pointer:fine){#cursor{display:block}}
+
+    /* barra */
+    .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--gutter);color:var(--ink);background:var(--paper)}
+    .nav .left{display:flex;align-items:center;gap:14px}
+    .nav .brand{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+    .nav .top{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid currentColor;font-size:12px;line-height:1;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s;flex:none;position:relative}
+    .nav .top::before{content:'';position:absolute;inset:-10px}
+    .nav.scrolled .top{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s,visibility 0s}
+    .nav ul{display:flex;gap:28px;font-size:14px;font-weight:500;white-space:nowrap}
+    .nav ul a{position:relative;padding:4px 0}
+    .nav ul a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+    .nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+
+    /* apertura */
+    #inizio{padding:150px var(--gutter) 90px}
+    .kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--z45-red)}
+    #inizio h1{margin-top:18px;font-size:clamp(56px,10vw,170px)}
+    #inizio h1 .acc{color:var(--z45-red)}
+    .lead{margin-top:30px;max-width:56ch;font-size:19px;line-height:1.5;opacity:.8}
+    .jump{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1240px}
+    .j{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;transition:transform .45s var(--ease)}
+    .j:hover{transform:translateY(-4px)}
+    .j img{width:100%;aspect-ratio:600/140;object-fit:cover}
+    .j .jt{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 24px 22px}
+    .j .jt b{font-family:var(--display);font-weight:500;font-size:clamp(20px,2vw,28px);letter-spacing:-.01em}
+    .j .jt span{font-size:14px;opacity:.75;white-space:nowrap}
+    .j45{background:var(--z45-red);color:var(--crema)}
+    .jfo{background:var(--ink);color:var(--paper)}
+    .jfo .jt span{color:var(--fo-yellow);opacity:1}
+    .cerca{margin-top:44px;max-width:620px;display:flex;align-items:center;gap:14px;border-bottom:2px solid currentColor;padding:6px 0}
+    .cerca span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+    .cerca input{flex:1;min-width:0;border:0;background:transparent;font:500 clamp(20px,2vw,26px)/1.2 var(--display);letter-spacing:-.01em;color:inherit;padding:8px 0;outline:none}
+    .cerca:focus-within{border-bottom-color:var(--z45-red)}
+    .cerca:focus-within span{color:var(--z45-red)}
+    .cerca input::placeholder{color:currentColor;opacity:.35}
+    .cerca input::-webkit-search-cancel-button{opacity:.5}
+
+    /* sezioni */
+    .sec{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:60px;padding:16vh var(--gutter);scroll-margin-top:40px}
+    .sec-head{position:sticky;top:110px;align-self:start}
+    .sec-head h2{font-size:clamp(64px,6.6vw,112px)}
+    .sec-head .cad{margin-top:22px;font-family:var(--display);font-weight:500;font-size:clamp(20px,2.2vw,30px);letter-spacing:-.01em}
+    .sec-head p.desc{margin-top:12px;max-width:40ch;font-size:17px;line-height:1.5;opacity:.8}
+    .sec-head .count{margin-top:26px;font-size:14px;font-weight:700;letter-spacing:.04em}
+    .none{padding:28px 0;font-size:18px;opacity:.75}
+
+    /* 0-45: la lista */
+    .s45{background:var(--z45-red);color:var(--crema)}
+    .list li.m{padding:44px 0 10px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7;border-bottom:1px solid rgba(247,245,237,.35)}
+    .list li.m:first-child{padding-top:0}
+    .list a{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto 22px;gap:20px;align-items:baseline;padding:20px 12px 20px 0;border-bottom:1px solid rgba(247,245,237,.18);transition:background .3s var(--ease),padding .4s var(--ease)}
+    .list a:hover{background:rgba(0,0,0,.14);padding-left:14px}
+    .list .n{grid-column:1;grid-row:1;font-family:var(--display);font-weight:600;font-size:clamp(24px,2.4vw,36px);line-height:1;letter-spacing:-.02em;opacity:.5;font-variant-numeric:tabular-nums}
+    .list .t{grid-column:2;grid-row:1;font-family:var(--display);font-weight:500;font-size:clamp(20px,1.9vw,28px);line-height:1.15;letter-spacing:-.01em}
+    .list .d{grid-column:3;grid-row:1;font-size:13px;opacity:.7;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .list a::after{grid-column:4;grid-row:1;content:'↗';font-size:18px;line-height:1;opacity:.45;transition:transform .35s var(--ease),opacity .3s,color .3s}
+    .list a:hover::after{opacity:1;color:var(--ball);transform:translate(3px,-3px)}
+
+    /* Focus On: la lista degli approfondimenti */
+    .sfo{background:var(--ink);color:var(--paper)}
+    .sfo .sec-head h2 .acc{color:var(--fo-yellow)}
+    .sfo .count{color:var(--fo-yellow)}
+    .chips{display:flex;flex-wrap:wrap;gap:6px 26px;padding-bottom:14px;border-bottom:1px solid rgba(243,242,236,.35)}
+    .chips button{font:600 14px/1 var(--text);color:inherit;background:transparent;border:0;padding:6px 0;cursor:pointer;opacity:.55;position:relative;transition:opacity .25s,color .25s}
+    .chips button::after{content:'';position:absolute;left:0;right:0;bottom:-15px;height:2px;background:var(--fo-yellow);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+    .chips button::before{content:'';position:absolute;inset:-8px -9px}
+    .chips button:hover{opacity:1}
+    .chips button .c{opacity:.6;margin-left:4px;font-variant-numeric:tabular-nums}
+    .chips button[aria-pressed="true"]{opacity:1;color:var(--fo-yellow)}
+    .chips button[aria-pressed="true"]::after{transform:scaleX(1)}
+    /* ogni Focus On è un manifesto: un blocco pieno nel colore della sua categoria, come le Storie della home */
+    .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+    /* un colore per categoria: petrolio per i circoli (la categoria più frequente: un colore che non stanchi), blu campo per il tennis spiegato,
+       ardesia per le opinioni (più fredde e serie), verde erba per i racconti della Queue (come la storia di Wimbledon nella home).
+       Tutti scuri, così il numero in alto è sempre giallo. Niente terra né rosso (sono di 0-45), niente giallo pieno, panna o viola. */
+    .cards li{--pbg:var(--petrol);--pfg:var(--crema);--pacc:var(--fo-yellow)}
+    .cards li[data-cat="come-funziona"]{--pbg:var(--court)}
+    .cards li[data-cat="editoriali"]{--pbg:var(--slate)}
+    .cards li[data-cat="racconti"]{--pbg:var(--grass)}
+    .cards li:first-child{grid-column:1 / -1}
+    .cards a{position:relative;height:100%;min-height:300px;display:flex;flex-direction:column;padding:24px 26px 22px;background:var(--pbg);color:var(--pfg);border-radius:6px;overflow:hidden;isolation:isolate}
+    .cards a::before{content:'';position:absolute;inset:0;background:var(--ink);opacity:0;transition:opacity .35s var(--ease);z-index:-1}
+    .cards a:hover::before{opacity:.14}
+    .cards .top-row{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .cards .n{color:var(--pacc)}
+    .cards .d{opacity:.7;font-variant-numeric:tabular-nums;letter-spacing:.02em;text-transform:none;font-weight:500}
+    .cards .t{margin-top:38px;font-family:var(--display);font-weight:600;font-size:clamp(30px,3vw,46px);line-height:.98;letter-spacing:-.02em;max-width:16ch}
+    .cards li:first-child .t{font-size:clamp(36px,4.6vw,76px);max-width:14ch}
+    .cards .t s{text-decoration-thickness:3px;opacity:.7}
+    .cards .s{margin-top:16px;font-size:15px;line-height:1.5;opacity:.85;max-width:52ch}
+    .cards li:first-child .s{font-size:17px;max-width:60ch}
+    .cards .go{margin-top:auto;padding-top:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+    .cards .cat{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+    .cards .l{font-size:0}
+    .cards .l::after{content:'↗';font-size:26px;line-height:1;font-weight:400;display:inline-block;transition:transform .35s var(--ease)}
+    .cards a:hover .l::after{transform:translate(4px,-4px)}
+
+    /* chiusura */
+    #fine{padding:18vh var(--gutter) 40px;background:var(--paper);color:var(--ink)}
+    #fine h2{font-size:clamp(52px,9vw,150px)}
+    #fine h2 .acc{color:var(--z45-red)}
+    #fine p.desc{margin-top:22px;font-size:19px;opacity:.8}
+    .cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;border:1px solid currentColor;font-weight:600;font-size:15px;transition:background .3s var(--ease),color .3s var(--ease)}
+    .btn.fill{background:var(--z45-red);border-color:var(--z45-red);color:var(--crema)}
+    .btn.fill:hover{background:var(--ink);border-color:var(--ink)}
+    .btn:not(.fill):hover{background:var(--ink);color:var(--paper)}
+    .foot{margin-top:14vh;border-top:1px solid rgba(11,13,16,.18);padding:26px 0 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;opacity:.75}
+
+    @media (max-width:900px){
+      /* la barra resta alta 50 px, ma nome e link occupano tutta l'altezza: si toccano meglio */
+      .nav{padding:0 var(--gutter)}
+      .nav .brand{font-size:15px;display:block;padding:13px 0}
+      .nav ul{gap:0;font-size:13px;margin-right:-8px}
+      .nav ul a{display:block;padding:15px 8px}
+      .nav ul a::after{left:8px;right:8px;bottom:11px}
+      #inizio{padding-top:110px;padding-bottom:70px}
+      .lead{font-size:17px}
+      .jump{grid-template-columns:1fr;gap:14px;margin-top:40px}
+      .j .jt{padding:16px 18px 18px}
+      .sec{grid-template-columns:1fr;gap:34px;padding:90px var(--gutter)}
+      .sec-head{position:static}
+      .list a{grid-template-columns:40px minmax(0,1fr);gap:4px 14px;padding:16px 0}
+      .list a:hover{padding-left:0}
+      .list .n{grid-row:1 / span 2;font-size:24px}
+      .list .t{grid-column:2;grid-row:1}
+      .list .d{grid-column:2;grid-row:2}
+      .list a::after{display:none}
+      .cards{grid-template-columns:1fr;gap:12px}
+      .cards a{min-height:0;padding:20px 20px 18px}
+      .cards .t{margin-top:26px;font-size:clamp(28px,8vw,36px);max-width:none}
+      .cards li:first-child .t{font-size:clamp(32px,9.5vw,44px);max-width:none}
+      .cards li:first-child .s{font-size:15px}
+      .cards .go{padding-top:22px}
+      .chips{gap:10px 18px}
+      .chips button::after{bottom:2px}
+    }
+    @media (max-width:420px){
+      .nav .brand{font-size:14px}
+      .nav ul{margin-right:-7px}
+      .nav ul a{padding:15px 7px}
+      .nav ul a::after{left:7px;right:7px}
+      .nav ul li.sub{display:none}
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#contenuto" target="_self">Vai al contenuto</a>
+<div id="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="left">
+    <a class="top" href="#inizio" target="_self" aria-label="Torna all’inizio"><span>↑</span></a>
+    <a class="brand" href="/" target="_self">Lorenzo Zantedeschi</a>
+  </div>
+  <ul>
+    <li><a href="#numeri" target="_self">0-45</a></li>
+    <li><a href="#focus-on" target="_self">Focus On</a></li>
+    <li class="sub"><a href="https://www2.larena.it/newsletter/">Iscriviti</a></li>
+  </ul>
+</header>
+
+<main id="contenuto" tabindex="-1">
+  <section id="inizio" data-bg="#f3f2ec" data-fg="#0b0d10">
+    <p class="kicker">Archivio</p>
+    <h1 class="display" id="h1">L’archivio di <span class="acc">0-45</span></h1>
+    <p class="lead">0-45 è la newsletter tennis di Lorenzo Zantedeschi per L’Arena, in due uscite settimanali. Il martedì esce la cronaca: il circuito, i tornei della provincia, il Campione di provincia. Il sabato esce il Focus On, lo spin-off con un approfondimento. Qui sono divisi, con numero e data, e ogni titolo apre la newsletter originale.</p>
+    <div class="jump">
+      <a class="j j45" href="#numeri" target="_self">
+        <img src="../img/0-45-header.webp" alt="0-45, il tennis con il prefisso di Verona" width="600" height="140">
+        <span class="jt"><b>La cronaca, il martedì</b><span><span data-count="numeri">38</span> numeri ↓</span></span>
+      </a>
+      <a class="j jfo" href="#focus-on" target="_self">
+        <img src="../img/focus-on-testatina.webp" alt="Focus On, l’approfondimento di 0-45" width="600" height="140">
+        <span class="jt"><b>Gli approfondimenti, il sabato</b><span><span data-count="focus">27</span> Focus On ↓</span></span>
+      </a>
+    </div>
+    <label class="cerca"><span>Cerca</span><input id="q" type="search" placeholder="Sinner, Wimbledon, un circolo…" autocomplete="off" enterkeyhint="search"></label>
+  </section>
+
+  <section id="numeri" class="sec s45" data-bg="#a62d26" data-fg="#f7f5ed">
+    <div class="sec-head">
+      <h2 class="display">0-45</h2>
+      <p class="cad">La cronaca, il martedì alle 11</p>
+      <p class="desc">Il tennis con il prefisso di Verona: Verona, Italia e Mondo. La settimana del circuito vista da qui, i risultati dei tornei della provincia e quelli a cui iscriversi, l’intervista al Campione o alla Campionessa di provincia, e un consiglio per chiudere. Dal 17 marzo 2026.</p>
+      <p class="count"><span data-count="numeri">38</span> numeri</p>
+    </div>
+    <div>
+      <!--
+        PER AGGIUNGERE UN NUMERO: copia la riga qui sotto, incollala subito sotto «@numeri»
+        e cambia numero (anche nel link), data (gg.mm.aaaa) e titolo, come vuoi tu.
+        Il link è il tinyurl del numero, che deve già esistere. Mesi e conteggi si aggiornano da soli.
+        <li><a href="https://tinyurl.com/0-45-larena-numero-36"><span class="n">36</span><span class="d">17.11.2026</span><span class="t">Titolo</span></a></li>
+       
+      -->
+      <ol class="list" id="list-045">
+        <!-- @numeri -->
+        <li><a href="https://tinyurl.com/0-45-larena-numero-38"><span class="n">38</span><span class="d">01.12.2026</span><span class="t">L’Italia fa la storia: 4 Davis di fila</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-37"><span class="n">37</span><span class="d">24.11.2026</span><span class="t">Alcaraz entra nel club di Agassi, Federer e Djokovic</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-36"><span class="n">36</span><span class="d">17.11.2026</span><span class="t">Zverev su Sinner: «È un robot»</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-35"><span class="n">35</span><span class="d">10.11.2026</span><span class="t">Alcaraz vince Parigi e arriva carico a Torino</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-34"><span class="n">34</span><span class="d">03.11.2026</span><span class="t">Sinner non è più numero uno</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-33"><span class="n">33</span><span class="d">27.10.2026</span><span class="t">Musetti aspettava questo momento da quattro anni</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-32"><span class="n">32</span><span class="d">20.10.2026</span><span class="t">L’Italia non c’era mai riuscita: tre finali, tre vittorie</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-31"><span class="n">31</span><span class="d">13.10.2026</span><span class="t">Zverev sarà il nuovo numero 1 del mondo</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-30"><span class="n">30</span><span class="d">06.10.2026</span><span class="t">Tirate fuori gli album: nasce la memoria del tennis veronese</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-29"><span class="n">29</span><span class="d">29.09.2026</span><span class="t">L’Europa vince tutto e Sinner guarda da casa</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-28"><span class="n">28</span><span class="d">22.09.2026</span><span class="t">Due campi, una striscia di cemento: il corridoio</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-27"><span class="n">27</span><span class="d">15.09.2026</span><span class="t">Rybakina regina di un circuito senza soldi</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-26"><span class="n">26</span><span class="d">08.09.2026</span><span class="t">Chi non si arrende: Zheng e una ragazza a Dossobuono</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-25"><span class="n">25</span><span class="d">01.09.2026</span><span class="t">Battere un 4.5 quando sei 4.1 vale zero punti</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-24"><span class="n">24</span><span class="d">25.08.2026</span><span class="t">Senza Sinner ma con Cobolli al numero 6</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-23"><span class="n">23</span><span class="d">18.08.2026</span><span class="t">Djokovic in ginocchio e il ragazzo di Zevio</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-22"><span class="n">22</span><span class="d">11.08.2026</span><span class="t">Il ginocchio di Sinner e il Canada dei ventenni</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-21"><span class="n">21</span><span class="d">04.08.2026</span><span class="t">Il tennis non aspetta che tu cresca</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-20"><span class="n">20</span><span class="d">28.07.2026</span><span class="t">Sette euro e ottanta per un’ora di tennis</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-19"><span class="n">19</span><span class="d">21.07.2026</span><span class="t">Il tennis femminile è davvero uguale a quello maschile?</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-18"><span class="n">18</span><span class="d">14.07.2026</span><span class="t">Sinner si ripete, Isola della Scala riparte</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-17"><span class="n">17</span><span class="d">07.07.2026</span><span class="t">Serena è tornata, ma forse era meglio di no</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-16"><span class="n">16</span><span class="d">30.06.2026</span><span class="t">Di nuovo in coda a Wimbledon</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-15"><span class="n">15</span><span class="d">23.06.2026</span><span class="t">Un veronese a Wimbledon</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-14"><span class="n">14</span><span class="d">16.06.2026</span><span class="t">Perché su erba non esiste un Masters 1000?</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-13"><span class="n">13</span><span class="d">09.06.2026</span><span class="t">Il Roland Garros che nessuno si aspettava</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-12"><span class="n">12</span><span class="d">02.06.2026</span><span class="t">Avremo un nuovo campione Slam</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-11"><span class="n">11</span><span class="d">26.05.2026</span><span class="t">Sinner a caccia del Career Grand Slam</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-10"><span class="n">10</span><span class="d">19.05.2026</span><span class="t">Roma è azzurra e non solo per Sinner</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-9"><span class="n">9</span><span class="d">12.05.2026</span><span class="t">Sinner e l’ombra del boicottaggio al Foro Italico</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-8"><span class="n">8</span><span class="d">05.05.2026</span><span class="t">Perché l’assenza di Alcaraz a Roma è un problema</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-7"><span class="n">7</span><span class="d">28.04.2026</span><span class="t">Chuck Norris e la terra blu di Madrid</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-6"><span class="n">6</span><span class="d">21.04.2026</span><span class="t">Sinner in pausa, Alcaraz ko e i segreti dell’ex Mondadori</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-5"><span class="n">5</span><span class="d">14.04.2026</span><span class="t">Sinner è di nuovo Re, noi combattiamo con la pioggia</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-4"><span class="n">4</span><span class="d">07.04.2026</span><span class="t">Smaltite le colombe? Noi ci siamo fermati, il tennis no</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-3"><span class="n">3</span><span class="d">31.03.2026</span><span class="t">Sinner conquista Miami, Bussolengo abbatte le barriere</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-2"><span class="n">2</span><span class="d">24.03.2026</span><span class="t">Il «robot» Sinner e l’impatto sulla provincia</span></a></li>
+        <li><a href="https://tinyurl.com/0-45-larena-numero-1"><span class="n">1</span><span class="d">17.03.2026</span><span class="t">Benvenuti su 0-45: il tennis con il prefisso di Verona</span></a></li>
+      </ol>
+      <p class="none" role="status" aria-live="polite" hidden></p>
+    </div>
+  </section>
+
+  <section id="focus-on" class="sec sfo" data-bg="#0b0d10" data-fg="#f3f2ec">
+    <div class="sec-head">
+      <h2 class="display">0-45<br><span class="acc">Focus On</span></h2>
+      <p class="cad">Gli approfondimenti, il sabato alle 10</p>
+      <p class="desc">I circoli e le persone del tennis veronese, gli editoriali, i racconti, il tennis spiegato. Fino a ottobre 2026 il Focus On era una sezione del numero del martedì; dal 7 novembre esce il sabato, come newsletter a sé.</p>
+      <p class="count"><span data-count="focus">27</span> Focus On</p>
+    </div>
+    <div>
+      <!--
+        PER AGGIUNGERE UN FOCUS ON: copia la riga qui sotto, incollala subito sotto «@focus-on»
+        e cambia numero (anche nel link), data, titolo, la riga sotto il titolo e la categoria, come vuoi tu.
+        Categorie: territorio, come-funziona, editoriali, racconti (in data-cat; la scritta in basso è Territorio, Come funziona, Editoriale, Racconto).
+        <li data-cat="territorio"><a href="https://tinyurl.com/0-45-focuson-4"><span class="top-row"><span class="n">Focus On n. 04</span><span class="d">16.01.2027</span></span><span class="t">Titolo</span><span class="s">Una riga sul pezzo.</span><span class="go"><span class="cat">Territorio</span><span class="l">Leggi</span></span></a></li>
+        I Focus On usciti dentro 0-45 (marzo-ottobre 2026) hanno «#focus-on» in fondo al link: il browser salta all'àncora messa nel numero su MailUp.
+        -->
+      <div class="chips" role="group" aria-label="Filtra i Focus On" hidden>
+        <button type="button" data-cat="tutti" aria-pressed="true">Tutti <span class="c"></span></button>
+        <button type="button" data-cat="territorio" aria-pressed="false">Territorio <span class="c"></span></button>
+        <button type="button" data-cat="come-funziona" aria-pressed="false">Come funziona <span class="c"></span></button>
+        <button type="button" data-cat="editoriali" aria-pressed="false">Editoriali <span class="c"></span></button>
+        <button type="button" data-cat="racconti" aria-pressed="false">Racconti <span class="c"></span></button>
+      </div>
+      <ol class="cards" id="list-fo">
+        <!-- @focus-on -->
+        <li data-cat="territorio"><a href="https://tinyurl.com/0-45-focuson-3"><span class="top-row"><span class="n">Focus On n. 03</span><span class="d">28.11.2026</span></span><span class="t">ASD Real Tennis</span><span class="s">Tre campi nel centro parrocchiale di Castel d’Azzano, novanta bambini nella scuola tennis e un ex 108 del mondo che dal campo non esce mai.</span><span class="go"><span class="cat">Territorio</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="territorio"><a href="https://tinyurl.com/0-45-focuson-2"><span class="top-row"><span class="n">Focus On n. 02</span><span class="d">21.11.2026</span></span><span class="t">Associazione Tennis Lugagnano</span><span class="s">Costruito a mano dai soci in mezzo ai peschi, dieci anni lontani da casa e un torneo per scarsi che non ha mai saltato un’estate.</span><span class="go"><span class="cat">Territorio</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="territorio"><a href="https://tinyurl.com/0-45-focuson-1"><span class="top-row"><span class="n">Focus On n. 01</span><span class="d">07.11.2026</span></span><span class="t">Il preparatore della Numero Uno</span><span class="s">Dal ring in Thailandia al box di Elena Rybakina: il preparatore che guarda i muscoli a 240 fotogrammi al secondo seguirà gli agonisti di San Floriano e della Pineta.</span><span class="go"><span class="cat">Territorio</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="territorio"><a href="https://tinyurl.com/0-45-larena-numero-30#focus-on"><span class="top-row"><span class="n z">0-45 n. 30</span><span class="d">06.10.2026</span></span><span class="t">L’archivio del tennis veronese</span><span class="s">Nasce tennis045.larena.it: le fotografie dei nostri circoli escono dai cassetti, e a completarle siete voi.</span><span class="go"><span class="cat">Territorio</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="territorio"><a href="https://tinyurl.com/0-45-larena-numero-28#focus-on"><span class="top-row"><span class="n z">0-45 n. 28</span><span class="d">22.09.2026</span></span><span class="t">Associazione Tennis Isola Rizza</span><span class="s">Due campi, cento soci e un corridoio al posto del bar: nel circolo più piccolo della bassa, dove tutti fanno tutto.</span><span class="go"><span class="cat">Territorio</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="editoriali"><a href="https://tinyurl.com/0-45-larena-numero-27#focus-on"><span class="top-row"><span class="n z">0-45 n. 27</span><span class="d">15.09.2026</span></span><span class="t">Otto settimane d’oro, quarantaquattro in rosso</span><span class="s">La WTA rischia di restare senza cassa nel 2027 proprio mentre in campo non è mai stata così forte. Due notizie che sembrano lontanissime e invece sono la stessa.</span><span class="go"><span class="cat">Editoriale</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="come-funziona"><a href="https://tinyurl.com/0-45-larena-numero-25#focus-on"><span class="top-row"><span class="n z">0-45 n. 25</span><span class="d">01.09.2026</span></span><span class="t">Che classifica sei?</span><span class="s">Punti che valgono zero, quote chiuse, armonizzazioni e un contatore che ogni novembre torna a capo: guida definitiva al numero che ci portiamo cucito addosso.</span><span class="go"><span class="cat">Come funziona</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="territorio"><a href="https://tinyurl.com/0-45-larena-numero-20#focus-on"><span class="top-row"><span class="n z">0-45 n. 20</span><span class="d">28.07.2026</span></span><span class="t">Associazione Tennis Sommacampagna</span><span class="s">Quattro campi, un paese e un pallone da rimontare: qui un’ora di campo costa sette euro e ottanta e il futuro passa da una copertura invernale.</span><span class="go"><span class="cat">Territorio</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="editoriali"><a href="https://tinyurl.com/0-45-larena-numero-19#focus-on"><span class="top-row"><span class="n z">0-45 n. 19</span><span class="d">21.07.2026</span></span><span class="t">Maschile e femminile sono due sport diversi. Punto.</span><span class="s">Quattro milioni di spettatori per la finale maschile, uno per quella femminile. Un ragionamento scomodo su perché il tennis femminile attira meno, e su cosa si può davvero fare per cambiarlo.</span><span class="go"><span class="cat">Editoriale</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="territorio"><a href="https://tinyurl.com/0-45-larena-numero-18#focus-on"><span class="top-row"><span class="n z">0-45 n. 18</span><span class="d">14.07.2026</span></span><span class="t">Tennis Club Isola della Scala</span><span class="s">A Isola della Scala si scommette sui giovani: un circolo rinato da meno di zero, un direttore tecnico di venticinque anni e una comunità che si è rimboccata le maniche.</span><span class="go"><span class="cat">Territorio</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="editoriali"><a href="https://tinyurl.com/0-45-larena-numero-17#focus-on"><span class="top-row"><span class="n z">0-45 n. 17</span><span class="d">07.07.2026</span></span><span class="t">Serena Williams è tornata, ma per lei o per noi?</span><span class="s">Un ritorno costruito sulla nostalgia che rischiava di rovinare un addio già perfetto.</span><span class="go"><span class="cat">Editoriale</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="racconti"><a href="https://tinyurl.com/0-45-larena-numero-16#focus-on"><span class="top-row"><span class="n z">0-45 n. 16</span><span class="d">30.06.2026</span></span><span class="t">Ci vediamo in coda</span><span class="s">Parte 2. I due messaggi che ribaltano la giornata, il ritorno di Phil e il delirio brasiliano per Fonseca. Il racconto della mia Queue di Wimbledon, fine.</span><span class="go"><span class="cat">Racconto</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="racconti"><a href="https://tinyurl.com/0-45-larena-numero-15#focus-on"><span class="top-row"><span class="n z">0-45 n. 15</span><span class="d">23.06.2026</span></span><span class="t">Un veronese a Wimbledon</span><span class="s">Parte 1. Due notti in tenda, da solo, per vivere la leggendaria Queue di Wimbledon. Il racconto della mia avventura in solitaria.</span><span class="go"><span class="cat">Racconto</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="come-funziona"><a href="https://tinyurl.com/0-45-larena-numero-14#focus-on"><span class="top-row"><span class="n z">0-45 n. 14</span><span class="d">16.06.2026</span></span><span class="t">Perché non esiste un 1000 su erba?</span><span class="s">La superficie dove il tennis è nato è l’unica rimasta senza un Masters.</span><span class="go"><span class="cat">Come funziona</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="editoriali"><a href="https://tinyurl.com/0-45-larena-numero-13#focus-on"><span class="top-row"><span class="n z">0-45 n. 13</span><span class="d">09.06.2026</span></span><span class="t">Zverev, il giocatore più scarso ad aver vinto uno Slam?</span><span class="s">Un editoriale sul campione che per anni ha rischiato di non sbocciare mai.</span><span class="go"><span class="cat">Editoriale</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="territorio"><a href="https://tinyurl.com/0-45-larena-numero-12#focus-on"><span class="top-row"><span class="n z">0-45 n. 12</span><span class="d">02.06.2026</span></span><span class="t">Circolo Tennis Scaligero</span><span class="s">Andrea Bonomini ci porta dentro il Circolo Tennis Scaligero, tra Dominic Thiem nella rosa della Serie A maschile, una scuola tennis a numero chiuso che è la prima del Veneto, e un sogno dichiarato per un’esibizione in Arena.</span><span class="go"><span class="cat">Territorio</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="territorio"><a href="https://tinyurl.com/0-45-larena-numero-11#focus-on"><span class="top-row"><span class="n z">0-45 n. 11</span><span class="d">26.05.2026</span></span><span class="t">Nove anni di Play In</span><span class="s">Il negozio di Verona fondato dalla famiglia Aprili che riesce a differenziarsi da Amazon con incordature in 24-48 ore, consulenza su misura e clienti sempre più tecnici grazie all’effetto Sinner.</span><span class="go"><span class="cat">Territorio</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="territorio"><a href="https://tinyurl.com/0-45-larena-numero-10#focus-on"><span class="top-row"><span class="n z">0-45 n. 10</span><span class="d">19.05.2026</span></span><span class="t">Non è un paese per <s>vecchi</s> ragazzini</span><span class="s">Il Circuito Regionale Veterani fa tappa a San Floriano. Cos’è, come funziona e perché dovreste iscrivervi.</span><span class="go"><span class="cat">Territorio</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="editoriali"><a href="https://tinyurl.com/0-45-larena-numero-9#focus-on"><span class="top-row"><span class="n z">0-45 n. 9</span><span class="d">12.05.2026</span></span><span class="t">Boicottaggio: la parola che fa tremare gli Slam</span><span class="s">Una parola che non si sentiva dal 1973 e che ora i top player minacciano contro gli Slam. Vi spiego cosa sta succedendo dietro le quinte.</span><span class="go"><span class="cat">Editoriale</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="editoriali"><a href="https://tinyurl.com/0-45-larena-numero-8#focus-on"><span class="top-row"><span class="n z">0-45 n. 8</span><span class="d">05.05.2026</span></span><span class="t">L’infortunio di Alcaraz fa paura, ma non per Carlos</span><span class="s">Un editoriale puro su cosa succede nella mente di un campione quando gli viene a mancare la sua nemesi storica.</span><span class="go"><span class="cat">Editoriale</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="come-funziona"><a href="https://tinyurl.com/0-45-larena-numero-7#focus-on"><span class="top-row"><span class="n z">0-45 n. 7</span><span class="d">28.04.2026</span></span><span class="t">Quando il tennis scivolò sul blu</span><span class="s">Viaggio nel 2012, quando Madrid decise di giocare su una scivolosissima terra blu, scatenando la rivolta di Djokovic e Nadal.</span><span class="go"><span class="cat">Come funziona</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="territorio"><a href="https://tinyurl.com/0-45-larena-numero-6#focus-on"><span class="top-row"><span class="n z">0-45 n. 6</span><span class="d">21.04.2026</span></span><span class="t">Dalla racchetta alla scrivania</span><span class="s">Un viaggio all’interno dello Sports Center Verona (l’ex Mondadori) con Viktor Galovic, per scoprire i retroscena del Challenger, l’addio alle vecchie logiche esclusive e l’ambiziosa visione per il 2030.</span><span class="go"><span class="cat">Territorio</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="come-funziona"><a href="https://tinyurl.com/0-45-larena-numero-5#focus-on"><span class="top-row"><span class="n z">0-45 n. 5</span><span class="d">14.04.2026</span></span><span class="t">Come si è evoluta la tecnologia di asciugatura dei campi?</span><span class="s">Dagli asciugamani ai macchinari da 3.000€, viaggio nella scienza e nella meccanica dietro l’umidità sul cemento.</span><span class="go"><span class="cat">Come funziona</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="come-funziona"><a href="https://tinyurl.com/0-45-larena-numero-4#focus-on"><span class="top-row"><span class="n z">0-45 n. 4</span><span class="d">07.04.2026</span></span><span class="t">Alla scoperta della «Green Clay»</span><span class="s">Un viaggio tra chimica, tattica e storia per svelare i segreti della terra verde americana di Charleston.</span><span class="go"><span class="cat">Come funziona</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="territorio"><a href="https://tinyurl.com/0-45-larena-numero-3#focus-on"><span class="top-row"><span class="n z">0-45 n. 3</span><span class="d">31.03.2026</span></span><span class="t">Viaggio nel tennis wheelchair</span><span class="s">Dietro le quinte del Circolo di Bussolengo, tra differenze tecniche, ostacoli materiali, il modello Tokito Oda e la forza dell’inclusione.</span><span class="go"><span class="cat">Territorio</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="territorio"><a href="https://tinyurl.com/0-45-larena-numero-2#focus-on"><span class="top-row"><span class="n z">0-45 n. 2</span><span class="d">24.03.2026</span></span><span class="t">Ritorno al futuro per San Floriano</span><span class="s">Parte 2. Un viaggio tra boom di iscritti, aneddoti inediti su un giovanissimo Sinner e le ambizioni internazionali del circolo.</span><span class="go"><span class="cat">Territorio</span><span class="l">Leggi</span></span></a></li>
+        <li data-cat="territorio"><a href="https://tinyurl.com/0-45-larena-numero-1#focus-on"><span class="top-row"><span class="n z">0-45 n. 1</span><span class="d">17.03.2026</span></span><span class="t">Dalle cantine agli Slam</span><span class="s">Parte 1. Un viaggio nel tempo al circolo di San Floriano, tra i ricordi di un giovane Del Potro e la cruda e spietata legge dei «genitori assatanati» nel tennis professionistico.</span><span class="go"><span class="cat">Territorio</span><span class="l">Leggi</span></span></a></li>
+      </ol>
+      <p class="none" role="status" aria-live="polite" hidden></p>
+    </div>
+  </section>
+
+  <section id="fine" data-bg="#f3f2ec" data-fg="#0b0d10">
+    <h2 class="display">Il prossimo numero, <span class="acc">nella tua mail.</span></h2>
+    <p class="desc">La cronaca il martedì, l’approfondimento il sabato.</p>
+    <div class="cta">
+      <a class="btn fill" href="https://www2.larena.it/newsletter/">Iscriviti a 0-45</a>
+      <a class="btn" href="/" target="_self">Torna al sito</a>
+    </div>
+    <div class="foot">
+      <span>0-45 è la newsletter tennis di Lorenzo Zantedeschi per L’Arena.</span>
+      <span>I link aprono le newsletter originali.</span>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(function(){
+  /* --- senza animazioni: mesi, conteggi, ricerca --- */
+  var MESI = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+  var list45 = document.getElementById('list-045'), listFo = document.getElementById('list-fo');
+  var rows45 = Array.prototype.slice.call(list45.querySelectorAll('li'));
+  var rowsFo = Array.prototype.slice.call(listFo.querySelectorAll('li'));
+
+  /* i mesi: una riga prima del primo numero di ogni mese */
+  var last = '', curMonth = null;
+  rows45.forEach(function(li){
+    var d = (li.querySelector('.d') || {}).textContent || '', p = d.trim().split('.');
+    if(p.length === 3 && MESI[parseInt(p[1], 10) - 1]){
+      var key = p[1] + '.' + p[2];
+      if(key !== last){ curMonth = document.createElement('li'); curMonth.className = 'm'; curMonth.setAttribute('aria-hidden', 'true'); curMonth.textContent = MESI[parseInt(p[1], 10) - 1] + ' ' + p[2]; list45.insertBefore(curMonth, li); last = key; }
+    }
+    li._monthOf = curMonth;
+  });
+
+  function setCount(name, n){ document.querySelectorAll('[data-count="' + name + '"]').forEach(function(el){ el.textContent = n; }); }
+  setCount('numeri', rows45.length); setCount('focus', rowsFo.length);
+  function countText(vis, tot, searching){ return searching ? vis + ' su ' + tot : tot; }
+
+  /* ricerca: titoli e righe dei Focus On, senza accenti né maiuscole */
+  function norm(s){ return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘]/g, "'").toLowerCase(); }
+  rows45.concat(rowsFo).forEach(function(li){ li._txt = norm(li.textContent); });
+  var q = document.getElementById('q'), cat = 'tutti';
+  function filter(){
+    var v = norm(q.value.trim()), words = v.split(/\s+/).filter(Boolean);
+    function match(li){ return words.every(function(w){ return li._txt.indexOf(w) !== -1; }); }
+    var vis45 = 0, visFo = 0;
+    rows45.forEach(function(li){ var ok = match(li); li.hidden = !ok; if(ok) vis45++; });
+    rowsFo.forEach(function(li){ var ok = match(li) && (cat === 'tutti' || li.getAttribute('data-cat') === cat); li.hidden = !ok; if(ok) visFo++; });
+    list45.querySelectorAll('li.m').forEach(function(m){ var any = rows45.some(function(li){ return li._monthOf === m && !li.hidden; }); m.hidden = !any; });
+    [[list45, vis45, false], [listFo, visFo, cat !== 'tutti']].forEach(function(x){
+      var none = x[0].parentNode.querySelector('.none');
+      none.hidden = x[1] > 0;
+      none.textContent = words.length ? 'Nessun titolo con «' + q.value.trim() + '»' + (x[2] ? ' in questa categoria.' : '.') : 'Nessun Focus On in questa categoria.';
+    });
+    setCount('numeri', countText(vis45, rows45.length, words.length > 0)); setCount('focus', countText(visFo, rowsFo.length, words.length > 0 || cat !== 'tutti'));
+    /* le righe filtrate si vedono subito, anche se non sono ancora entrate con l'animazione */
+    if(window.gsap) gsap.set(rows45.concat(rowsFo).filter(function(li){ return !li.hidden; }), {opacity: 1, y: 0});
+    if(window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+  q.addEventListener('input', filter);
+
+  /* categorie dei Focus On */
+  var chips = document.querySelector('.chips');
+  if(chips){
+    chips.hidden = false;
+    chips.querySelectorAll('button').forEach(function(b){
+      var c = b.getAttribute('data-cat');
+      b.querySelector('.c').textContent = c === 'tutti' ? rowsFo.length : rowsFo.filter(function(li){ return li.getAttribute('data-cat') === c; }).length;
+      b.addEventListener('click', function(){
+        cat = c;
+        chips.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        filter();
+      });
+    });
+  }
+
+  /* --- animazioni: solo se GSAP è caricato --- */
+  if(!window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(reduce) return;
+
+  /* smooth scroll e ancore */
+  if(window.Lenis){
+    var lenis = new Lenis({lerp: .09, smoothWheel: true});
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]:not(.skip)').forEach(function(a){
+      a.addEventListener('click', function(e){ var el = document.querySelector(a.getAttribute('href')); if(el){ e.preventDefault(); lenis.scrollTo(el, {offset: a.getAttribute('href') === '#inizio' ? -200 : -10}); } });
+    });
+  }
+
+  /* cursore */
+  if(fine){
+    var cur = document.getElementById('cursor');
+    var cx = gsap.quickTo(cur, 'x', {duration: .18, ease: 'power3'}), cy = gsap.quickTo(cur, 'y', {duration: .18, ease: 'power3'});
+    gsap.set(cur, {xPercent: -50, yPercent: -50});
+    var shown = false;
+    window.addEventListener('pointermove', function(e){ if(!shown){ shown = true; gsap.set(cur, {x: e.clientX, y: e.clientY, opacity: 1}); } cx(e.clientX); cy(e.clientY); });
+    function dot(size){ gsap.to(cur, {width: size, height: size, duration: .3, ease: 'power3'}); }
+    document.querySelectorAll('a, input, button').forEach(function(el){
+      el.addEventListener('pointerenter', function(){ dot(28); });
+      el.addEventListener('pointerleave', function(){ dot(12); });
+    });
+    document.documentElement.addEventListener('pointerleave', function(){ gsap.to(cur, {opacity: 0, duration: .2}); });
+    document.documentElement.addEventListener('pointerenter', function(){ gsap.to(cur, {opacity: 1, duration: .2}); });
+  }
+
+  /* apertura */
+  var h1 = new SplitText('#h1', {type: 'lines', mask: 'lines'});
+  gsap.timeline({defaults: {ease: 'power4.out'}})
+    .from('.kicker', {y: 14, opacity: 0, duration: .6})
+    .from(h1.lines, {yPercent: 110, duration: 1.1, stagger: .09}, '-=.3')
+    .from('.lead', {y: 20, opacity: 0, duration: .8}, '-=.7')
+    .from('.j', {y: 40, opacity: 0, duration: .9, stagger: .1}, '-=.6')
+    .from('.cerca', {y: 20, opacity: 0, duration: .7}, '-=.6')
+    .from('.nav', {y: -16, opacity: 0, duration: .8}, '<');
+
+  /* barra: colore della sezione sotto, sparisce scendendo e torna salendo */
+  var nav = document.querySelector('.nav'), lastY = window.scrollY, navHidden = false;
+  function setNav(hide){ if(hide === navHidden) return; navHidden = hide; gsap.to(nav, {yPercent: hide ? -120 : 0, duration: .45, ease: 'power3.out', overwrite: 'auto'}); }
+  window.addEventListener('scroll', function(){ var y = window.scrollY; nav.classList.toggle('scrolled', y > 80); if(y < 80){ setNav(false); } else if(y > lastY + 6){ setNav(true); } else if(y < lastY - 6){ setNav(false); } lastY = y; }, {passive: true});
+  gsap.utils.toArray('[data-bg]').forEach(function(sec){
+    ScrollTrigger.create({trigger: sec, start: 'top 40px', end: 'bottom 40px', onToggle: function(s){ if(s.isActive){ gsap.to(nav, {color: sec.getAttribute('data-fg'), backgroundColor: sec.getAttribute('data-bg'), duration: .4, overwrite: 'auto'}); } }});
+  });
+
+  /* titoli delle sezioni e righe che entrano */
+  gsap.utils.toArray('.sec-head').forEach(function(h){
+    gsap.from(h.children, {y: 30, opacity: 0, stagger: .08, duration: .9, ease: 'power3.out', scrollTrigger: {trigger: h, start: 'top 80%'}});
+  });
+  gsap.set('.list li:not(.m), .cards li', {opacity: 0, y: 24});
+  /* le righe già passate sopra lo schermo (salto con un link, arrivo su #focus-on) compaiono subito: altrimenti quelle in vista aspettano il loro turno dietro tutte le altre */
+  ScrollTrigger.batch('.list li:not(.m), .cards li', {start: 'top 92%', once: true, onEnter: function(b){
+    var sopra = [], inVista = [];
+    b.forEach(function(el){ (el.getBoundingClientRect().bottom < 0 ? sopra : inVista).push(el); });
+    if(sopra.length) gsap.set(sopra, {opacity: 1, y: 0});
+    if(inVista.length) gsap.to(inVista, {opacity: 1, y: 0, stagger: .05, duration: .7, ease: 'power3.out', overwrite: true});
+  }});
+
+  gsap.from('#fine h2', {y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: {trigger: '#fine', start: 'top 70%'}});
+  window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+</body>
 </html>
