@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <!-- Un link per carattere: con due f[] nella stessa richiesta Fontshare rende solo il primo. -->
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1,2&display=swap" rel="stylesheet">
   <style>
     /* lorenzozantedeschi.it/storie/ · i racconti usciti su Tennis Radar, dentro il sito. Pagina generata da tools/storie-tr.py: non si modifica a mano. */
     :root{--ink:#0b0d10;--paper:#f3f2ec;--grigio:#63625c;--ball:#dcff3b;--accento:#b8481f;
@@ -62,7 +62,8 @@
       .nav::after{animation:letto linear both;animation-timeline:scroll(root)}
       @keyframes letto{to{transform:scaleX(1)}}
     }
-    .testa .uscita{margin-top:28px;padding-top:18px;border-top:1px solid rgba(243,242,236,.28);font-size:15px;line-height:1.4}
+    .testa .uscita{display:flex;align-items:center;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid rgba(243,242,236,.28);font-size:15px;line-height:1.4}
+    .testa .uscita img{width:34px;height:34px;flex:none}
     .testo{max-width:calc(var(--col) + 2 * var(--gutter));margin:0 auto;padding:clamp(36px,6vw,64px) var(--gutter) clamp(48px,7vw,88px)}
     .testo p{margin-top:1.05em;text-wrap:pretty}
     .testo > :first-child{margin-top:0}
@@ -113,7 +114,7 @@
       <header class="testa">
         <p class="k">Interviste · Roma, luglio 2025</p>
         <h1>Giulia, Organizzatrice WTA125 Roma (ATV TENNIS OPEN)</h1>
-        <p class="uscita">Uscita su <span translate="no">Tennis Radar</span> il 26 luglio 2025</p>
+        <p class="uscita"><img src="/img/storie/tennis-radar-logo.webp" alt="" width="34" height="34"><span>Uscita su <span translate="no">Tennis Radar</span> il 26 luglio 2025</span></p>
       </header>
       <div class="testo" id="testo" tabindex="-1">
       <p>Dal 13 al 20 luglio 2025 si è disputato per il primo anno a Roma il WTA125 al circolo Antico Tiro a Volo (ATV per i soci, A-TI-VU).</p>
