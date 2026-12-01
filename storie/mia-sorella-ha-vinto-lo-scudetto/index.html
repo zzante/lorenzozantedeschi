@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mia sorella ha vinto lo scudetto · Lorenzo Zantedeschi</title>
-  <meta name="description" content="Aurora Zantedeschi e l’AT Verona vincono il secondo scudetto di fila in Serie A1. Il racconto del fratello Lorenzo, uscito su Tennis Radar nel dicembre 2025.">
+  <meta name="description" content="Aurora Zantedeschi e l’AT Verona vincono il secondo scudetto di fila in Serie A1. Il racconto di Lorenzo Zantedeschi, uscito su Tennis Radar nel dicembre 2025.">
   <meta name="author" content="Lorenzo Zantedeschi">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Mia sorella ha vinto lo scudetto">
-  <meta property="og:description" content="Aurora Zantedeschi e l’AT Verona vincono il secondo scudetto di fila in Serie A1. Il racconto del fratello Lorenzo, uscito su Tennis Radar nel dicembre 2025.">
+  <meta property="og:description" content="Aurora Zantedeschi e l’AT Verona vincono il secondo scudetto di fila in Serie A1. Il racconto di Lorenzo Zantedeschi, uscito su Tennis Radar nel dicembre 2025.">
   <meta property="og:image" content="https://lorenzozantedeschi.it/img/storie/scudetto-anteprima.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -47,17 +47,21 @@
     .nav .back{position:relative;font-size:14px;font-weight:500;white-space:nowrap}
     .nav .back::after{content:'';position:absolute;left:0;right:0;bottom:12px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
     .nav .back:hover::after{transform:scaleX(1);transform-origin:left}
+    .testa{background:var(--accento);color:var(--paper);padding:clamp(52px,9vw,112px) var(--gutter) clamp(40px,6vw,72px)}
+    .testa > *{max-width:var(--col);margin-left:auto;margin-right:auto}
+    .testa .k{font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--ball)}
+    .testa h1{margin-top:16px;font-family:var(--display);font-weight:600;font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+    .testa .sub{margin-top:20px;font-family:var(--display);font-weight:500;font-size:clamp(20px,2.4vw,26px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+    .btn{display:inline-flex;align-items:center;padding:15px 24px;border-radius:28px;border:1px solid currentColor;font-weight:600;font-size:15px;line-height:1.3;text-decoration:none;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+    .btn.fill{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+    .btn.fill:hover{background:var(--accento);border-color:var(--accento)}
+    .btn:not(.fill):hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
     /* quanto hai letto: una riga lime sotto la barra, dove il browser lo sa fare senza script */
     .nav::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ball);transform:scaleX(0);transform-origin:0 50%}
     @supports (animation-timeline:scroll()){
       .nav::after{animation:letto linear both;animation-timeline:scroll(root)}
       @keyframes letto{to{transform:scaleX(1)}}
     }
-    .testa{background:var(--accento);color:var(--paper);padding:clamp(52px,9vw,112px) var(--gutter) clamp(40px,6vw,72px)}
-    .testa > *{max-width:var(--col);margin-left:auto;margin-right:auto}
-    .testa .k{font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--ball)}
-    .testa h1{margin-top:16px;font-family:var(--display);font-weight:600;font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
-    .testa .sub{margin-top:20px;font-family:var(--display);font-weight:500;font-size:clamp(20px,2.4vw,26px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
     .testa .uscita{margin-top:28px;padding-top:18px;border-top:1px solid rgba(243,242,236,.28);font-size:15px;line-height:1.4}
     .testo{max-width:calc(var(--col) + 2 * var(--gutter));margin:0 auto;padding:clamp(36px,6vw,64px) var(--gutter) clamp(48px,7vw,88px)}
     .testo p{margin-top:1.05em;text-wrap:pretty}
@@ -68,6 +72,7 @@
     .testo strong{font-weight:700}
     .testo a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
     .testo a:hover{text-decoration-thickness:2px}
+    .testo a.btn{text-decoration:none}
     .testo ul{margin-top:1.05em;padding-left:1.15em}
     .testo li{margin-top:.5em}
     .testo li::marker{color:var(--accento)}
@@ -78,13 +83,17 @@
     .testo figure.larga img{width:100%}
     .testo figure.clip video{width:min(100%,520px);margin:0 auto}
     .testo figcaption{margin-top:10px;font-size:14px;line-height:1.4;color:var(--grigio);text-align:center}
+    .testo blockquote.tweet{margin:1.7em 0;padding:18px 22px 16px;border-left:3px solid var(--accento);border-radius:0 12px 12px 0;background:rgba(11,13,16,.05)}
+    .testo blockquote.tweet p{margin:0}
+    .testo blockquote.tweet footer{margin-top:10px;font-size:14px;line-height:1.4;color:var(--grigio)}
+    .testo figure.video{max-width:520px;margin-left:auto;margin-right:auto}
+    .testo figure.video .fermo{position:relative;display:block}
+    .testo figure.video .fermo img{width:100%}
+    .testo figure.video .fermo i{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(11,13,16,.82)}
+    .testo figure.video .fermo i::after{content:'';position:absolute;left:25px;top:20px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent var(--paper)}
     .fine{max-width:calc(var(--col) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter) clamp(64px,9vw,120px)}
     .fine .nota{padding-top:28px;border-top:1px solid rgba(11,13,16,.16);font-size:16px;line-height:1.5;color:var(--grigio)}
     .fine .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-    .btn{display:inline-flex;align-items:center;padding:15px 24px;border-radius:999px;border:1px solid currentColor;font-weight:600;font-size:15px;line-height:1.3;text-decoration:none;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
-    .btn.fill{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-    .btn.fill:hover{background:var(--accento);border-color:var(--accento)}
-    .btn:not(.fill):hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
     @media (max-width:600px){
       body{font-size:18px;line-height:1.62}
       .nav .brand{font-size:17px}
@@ -97,7 +106,7 @@
   <a class="skip" href="#testo">Vai al testo</a>
   <header class="nav">
     <a class="brand" href="/">Lorenzo Zantedeschi</a>
-    <a class="back" href="/#storie">Storie</a>
+    <a class="back" href="/storie/">Storie</a>
   </header>
   <main>
     <article>
@@ -116,7 +125,7 @@
       <p>Voglio parlarvi del <strong>tennis nazionale</strong>. Quello di gruppo. Quello vero.</p>
       <p>Mentre il circuito mondiale dorme (o si fa i selfie), in Italia, più precisamente al <strong>Circolo della Stampa Sporting di Torino</strong>, si è giocato per qualcosa che vale più dei punti ATP, o WTA in questo caso: lo Scudetto.</p>
       <figure class="alta"><img src="/img/storie/scudetto-coppa.webp" srcset="/img/storie/scudetto-coppa-m.webp 900w, /img/storie/scudetto-coppa.webp 924w" sizes="(max-width:720px) calc(100vw - 40px), 525px" alt="La coppa dello scudetto sul campo, sopra la scritta Torino" width="924" height="1155" loading="lazy"></figure>
-      <h2>MIA SORELLA AURORA HA VINTO LO SCUDETTO 🇮🇹🏆</h2>
+      <h2 id="mia-sorella-aurora-ha-vinto-lo-scudetto">MIA SORELLA AURORA HA VINTO LO SCUDETTO 🇮🇹🏆</h2>
       <p>L’altroieri, sabato 6 dicembre, con l’<strong>AT Verona Falconeri</strong>, l’Auri e le sue compagne hanno fatto il bis, battendo il CT Palermo e cucendosi addosso il tricolore per il secondo anno di fila. Hanno vinto con un netto 3-0:</p>
       <ul><li><strong>Angelica Raggi</strong> (AT Verona) b. Federica Bilardo (CT Palermo) <strong>6-2 6-2</strong></li><li><strong>Valentini Grammatikopoulou</strong> (AT Verona) b. Anastasia Abbagnato (CT Palermo) <strong>6-2 4-6 6-4</strong></li><li><strong>Aurora Zantedeschi</strong> (AT Verona) b. Giorgia Pedone (CT Palermo) <strong>6-2 6-1</strong></li></ul>
       <p>Per la cronaca dettagliata delle partite vi rimando al <a href="https://www.fitp.it/Federazione/News/Attivita-nazionale/Festa-AT-Verona-Falconeri-e-ancora-scudetto" target="_blank" rel="noopener">preciso articolo presente sul sito della FITP.</a></p>
@@ -133,17 +142,20 @@
     <aside class="fine">
       <p class="nota"><span translate="no">Tennis Radar</span> è la newsletter indipendente che ho lanciato il 14 aprile 2025.</p>
       <div class="cta">
-        <a class="btn fill" href="/storie/queue-di-wimbledon/">Leggi anche: La Mia Odissea Solitaria nella Queue di Wimbledon</a>
-        <a class="btn" href="/#storie">Tutte le storie</a>
+        <a class="btn fill" href="/storie/quella-volta-che-il-tennis-cambio-il-mondo/">Leggi anche: Quella volta che il tennis cambiò il mondo</a>
+        <a class="btn" href="/storie/">Tutte le storie</a>
       </div>
     </aside>
   </main>
   <script>
-    /* la clip parte quando è in vista e si ferma quando esce; con «movimento ridotto» non parte da sola e mostra i comandi */
+    /* le clip partono quando sono in vista e si fermano quando escono; con «movimento ridotto» non partono da sole e mostrano i comandi */
     (function(){
-      var v = document.querySelector('.clip video'); if(!v) return;
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)){ v.controls = true; return; }
-      new IntersectionObserver(function(e){ if(e[0].isIntersecting){ var p = v.play(); if(p && p.catch) p.catch(function(){ v.controls = true; }); } else v.pause(); }, {threshold: .4}).observe(v);
+      var clip = document.querySelectorAll('.clip video'); if(!clip.length) return;
+      var fermo = matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
+      clip.forEach(function(v){
+        if(fermo){ v.controls = true; return; }
+        new IntersectionObserver(function(e){ if(e[0].isIntersecting){ var p = v.play(); if(p && p.catch) p.catch(function(){ v.controls = true; }); } else v.pause(); }, {threshold: .4}).observe(v);
+      });
     })();
   </script>
 </body>

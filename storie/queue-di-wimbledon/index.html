@@ -47,17 +47,21 @@
     .nav .back{position:relative;font-size:14px;font-weight:500;white-space:nowrap}
     .nav .back::after{content:'';position:absolute;left:0;right:0;bottom:12px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
     .nav .back:hover::after{transform:scaleX(1);transform-origin:left}
+    .testa{background:var(--accento);color:var(--paper);padding:clamp(52px,9vw,112px) var(--gutter) clamp(40px,6vw,72px)}
+    .testa > *{max-width:var(--col);margin-left:auto;margin-right:auto}
+    .testa .k{font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--ball)}
+    .testa h1{margin-top:16px;font-family:var(--display);font-weight:600;font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+    .testa .sub{margin-top:20px;font-family:var(--display);font-weight:500;font-size:clamp(20px,2.4vw,26px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+    .btn{display:inline-flex;align-items:center;padding:15px 24px;border-radius:28px;border:1px solid currentColor;font-weight:600;font-size:15px;line-height:1.3;text-decoration:none;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+    .btn.fill{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+    .btn.fill:hover{background:var(--accento);border-color:var(--accento)}
+    .btn:not(.fill):hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
     /* quanto hai letto: una riga lime sotto la barra, dove il browser lo sa fare senza script */
     .nav::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ball);transform:scaleX(0);transform-origin:0 50%}
     @supports (animation-timeline:scroll()){
       .nav::after{animation:letto linear both;animation-timeline:scroll(root)}
       @keyframes letto{to{transform:scaleX(1)}}
     }
-    .testa{background:var(--accento);color:var(--paper);padding:clamp(52px,9vw,112px) var(--gutter) clamp(40px,6vw,72px)}
-    .testa > *{max-width:var(--col);margin-left:auto;margin-right:auto}
-    .testa .k{font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--ball)}
-    .testa h1{margin-top:16px;font-family:var(--display);font-weight:600;font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
-    .testa .sub{margin-top:20px;font-family:var(--display);font-weight:500;font-size:clamp(20px,2.4vw,26px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
     .testa .uscita{margin-top:28px;padding-top:18px;border-top:1px solid rgba(243,242,236,.28);font-size:15px;line-height:1.4}
     .testo{max-width:calc(var(--col) + 2 * var(--gutter));margin:0 auto;padding:clamp(36px,6vw,64px) var(--gutter) clamp(48px,7vw,88px)}
     .testo p{margin-top:1.05em;text-wrap:pretty}
@@ -68,6 +72,7 @@
     .testo strong{font-weight:700}
     .testo a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
     .testo a:hover{text-decoration-thickness:2px}
+    .testo a.btn{text-decoration:none}
     .testo ul{margin-top:1.05em;padding-left:1.15em}
     .testo li{margin-top:.5em}
     .testo li::marker{color:var(--accento)}
@@ -78,13 +83,17 @@
     .testo figure.larga img{width:100%}
     .testo figure.clip video{width:min(100%,520px);margin:0 auto}
     .testo figcaption{margin-top:10px;font-size:14px;line-height:1.4;color:var(--grigio);text-align:center}
+    .testo blockquote.tweet{margin:1.7em 0;padding:18px 22px 16px;border-left:3px solid var(--accento);border-radius:0 12px 12px 0;background:rgba(11,13,16,.05)}
+    .testo blockquote.tweet p{margin:0}
+    .testo blockquote.tweet footer{margin-top:10px;font-size:14px;line-height:1.4;color:var(--grigio)}
+    .testo figure.video{max-width:520px;margin-left:auto;margin-right:auto}
+    .testo figure.video .fermo{position:relative;display:block}
+    .testo figure.video .fermo img{width:100%}
+    .testo figure.video .fermo i{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(11,13,16,.82)}
+    .testo figure.video .fermo i::after{content:'';position:absolute;left:25px;top:20px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent var(--paper)}
     .fine{max-width:calc(var(--col) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter) clamp(64px,9vw,120px)}
     .fine .nota{padding-top:28px;border-top:1px solid rgba(11,13,16,.16);font-size:16px;line-height:1.5;color:var(--grigio)}
     .fine .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-    .btn{display:inline-flex;align-items:center;padding:15px 24px;border-radius:999px;border:1px solid currentColor;font-weight:600;font-size:15px;line-height:1.3;text-decoration:none;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
-    .btn.fill{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-    .btn.fill:hover{background:var(--accento);border-color:var(--accento)}
-    .btn:not(.fill):hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
     @media (max-width:600px){
       body{font-size:18px;line-height:1.62}
       .nav .brand{font-size:17px}
@@ -97,7 +106,7 @@
   <a class="skip" href="#testo">Vai al testo</a>
   <header class="nav">
     <a class="brand" href="/">Lorenzo Zantedeschi</a>
-    <a class="back" href="/#storie">Storie</a>
+    <a class="back" href="/storie/">Storie</a>
   </header>
   <main>
     <article>
@@ -107,17 +116,17 @@
         <p class="uscita">Uscito su <span translate="no">Tennis Radar</span> il 6 luglio 2025</p>
       </header>
       <div class="testo" id="testo" tabindex="-1">
-      <h2>Prologo: Il Richiamo di Wimbledon</h2>
+      <h2 id="prologo-il-richiamo-di-wimbledon">Prologo: Il Richiamo di Wimbledon</h2>
       <p>Non era la mia prima volta a Wimbledon.<br>Già nel 2023, assieme a Michele, un caro amico, avevo avuto modo di conoscere il funzionamento e le meraviglie dello Slam londinese. Allora, però, le prime due notti le avevamo trascorse in un Airbnb, con sveglie all’alba per essere a Wimbledon Park tra le 6 e le 6:30 e accaparrarci un buon posto in coda. L’ultima notte, invece, avevamo deciso di vivere l’esperienza completa: dormire direttamente al parco in tenda, assaporando al 100% la <strong>Queue Experience</strong>.<br>E — spoiler — quella coda è parte intrinseca e fondamentale del torneo stesso.</p>
       <p>Dentro di me, sapevo che quella notte in tenda sarebbe stata una sorta di "<em>beta test</em>" per gli anni a venire.</p>
       <p>Ed eccomi qui, due anni dopo. Di nuovo a Wimbledon, ma questa volta da solo, per due notti e due giorni effettivi di torneo. Solo io, il mio zaino e la mia tenda. Estremamente curioso di scoprire cosa quei giorni mi avrebbero riservato: le persone che avrei conosciuto, i match che avrei visto, i campi che avrei visitato.</p>
-      <h2>Capitolo 1: L’Arrivo e l’Incontro con Phil</h2>
+      <h2 id="capitolo-1-larrivo-e-lincontro-con-phil">Capitolo 1: L’Arrivo e l’Incontro con Phil</h2>
       <p>Parto direttamente da Verona, la mia città natale, direzione London Stansted.<br>Sarei dovuto arrivare alle 16:30 ora locale, ma ovviamente il volo è in ritardo di un’ora. Non mi faccio troppi problemi, tanto mi basta arrivare a Wimbledon Park prima che tramonti il sole così da semplificare le fasi di montaggio della tenda e di ambientamento.</p>
       <p>Dall’aeroporto, tra treni e metro, arrivo alla stazione di Southfields verso le 20:30 e guardando il cielo mi rendo conto di avere addirittura del tempo per poter fare un po’ di spesa al supermercato vicino.</p>
       <p>Alle 20:55 ricevo la mia Queue Card, numero 1012.<br>So che, fino al mattino seguente, questo rettangolo di carta verde sarà l’oggetto più prezioso in mio possesso: senza di esso nessun accesso ai cancelli, nessuna possibilità di acquistare il tanto agognato biglietto. La ripongo con cura nelle tasche con zip dei miei pantaloncini cargo, consapevole del suo inestimabile valore.</p>
       <p>Inizio a montare la tenda. Gioco in modalità facile perché ne ho comprata una di quelle autoportanti che si montano letteralmente in qualche decina di secondi. La tiro fuori dalla sacca che la contiene, sgancio un paio di fibbie a scatto e… clic. La tenda, che fino a quel momento era come in catene, si apre. Il gioco è fatto.</p>
       <p>A nemmeno due metri da me, sento un: "<em>Wow, respect for that!</em>".<br>Era Phil, un signore inglese di 72 anni che, da quel momento in poi, sarebbe diventato il mio primo '<em>Queue Friend</em>' per i successivi due giorni.</p>
-      <h3>La Saggezza di Phil</h3>
+      <h3 id="la-saggezza-di-phil">La Saggezza di Phil</h3>
       <p>Mentre Phil finisce di montare la sua tenda io inizio a sistemare le mie cose nella mia.</p>
       <p>Memore della notte decisamente scomoda di due anni prima, questa volta mi ero organizzato: avevo con me un materassino da campeggio, più spesso e isolante di quelli usati per gli esercizi a casa.</p>
       <p>Onestamente, ha fatto tutta la differenza del mondo.</p>
@@ -135,7 +144,7 @@
       <p>Guardo il soffitto della tenda e penso, elettrizzato, alla giornata successiva.</p>
       <p>Prima di chiudere gli occhi, come un’epifania, mi fermo un attimo e penso:</p>
       <p><em>"Da grande voglio essere Phil"</em>.</p>
-      <h2>Capitolo 2: La Prima Giornata di Tennis</h2>
+      <h2 id="capitolo-2-la-prima-giornata-di-tennis">Capitolo 2: La Prima Giornata di Tennis</h2>
       <p>La notte passa rapida e senza eccessivi intoppi.</p>
       <p>La gente continua ad arrivare anche nelle ore notturne, è un flusso continuo. Qualche rumore ogni tanto si sente, ma nulla che mi impedisca di dormire molto meglio di quanto potessi immaginare.</p>
       <p>Forse è merito del materassino. O forse della temperatura perfetta: la minima era di 21 gradi.</p>
@@ -146,7 +155,7 @@
       <figure class="alta"><img src="/img/storie/queue-deposito.webp" srcset="/img/storie/queue-deposito-m.webp 900w, /img/storie/queue-deposito.webp 1292w" sizes="(max-width:720px) calc(100vw - 40px), 525px" alt="Il tendone «Left Luggage A», il deposito bagagli della Queue, con la gente in fila" width="1292" height="1723" loading="lazy"><figcaption>Il deposito A.</figcaption></figure>
       <p>Phil però, da marinaio navigato, mi rivela che poco prima delle casse c’è il deposito B: più piccolo del principale, ma sempre vuoto e decisamente più comodo. Ci passi davanti obbligatoriamente ogni giorno, sia all’andata che al ritorno. E c’è zero coda.</p>
       <p>Grande Phil, ottimo consiglio!</p>
-      <h3>Il Queue Village</h3>
+      <h3 id="il-queue-village">Il Queue Village</h3>
       <p>Dalle 6:00 alle 8:00 semplicemente si chiacchiera, si mangia, si va in bagno e si fa quello che si vuole.</p>
       <p>La Queue non è una coda nel senso stretto: non è noiosa e non si deve stare immobili ad aspettare. Ci si può persino assentare per una mezz’ora senza conseguenze.</p>
       <p>L’importante è tenere sempre stretta la Queue Card, è quella che fa fede e certifica la tua posizione.</p>
@@ -192,7 +201,7 @@
       <p>Anche il pubblico fa un rumore incredibile. È una bolgia.</p>
       <p>Vince Yastremska 7-6 6-1.</p>
       <p>Sorrido e penso che alla fine sono stato fortunato a trovarmi lì.</p>
-      <h2>Capitolo 3: La Seconda Notte - Ritorno degli Amici</h2>
+      <h2 id="capitolo-3-la-seconda-notte-ritorno-degli-amici">Capitolo 3: La Seconda Notte - Ritorno degli Amici</h2>
       <p>Esco dallo stadio, esco dall’All England Lawn Tennis Club, prendo lo zaino e la tenda al deposito e mi dirigo, di nuovo, a Wimbledon Park per un’altra nottata in coda.</p>
       <p>Ritiro la mia Queue Card, rosa e numero 1032 stavolta, e monto la tenda.</p>
       <p>Bevo la mia tradizionale birra, cerco di farmi nuovi amici. Davanti a me una coppia di messicani che però vivono ad Oxford con cui faccio due chiacchiere ma noto — giustamente — che preferiscono stare tra loro.</p>
@@ -203,7 +212,7 @@
       <p>In quel momento mi sento come Captain America in Infinity War, quando vede comparire dai portali tutti i suoi alleati ed urla "<em>Avengers, assemble!</em>"</p>
       <p>A Phil si aggiunge James, un ragazzo della mia età, anche lui venuto da solo da un paese che dista circa 4 ore da Londra.</p>
       <p>Nasce la triade: Lorenzo, Phil e James.</p>
-      <h2>Capitolo 4: L’Ultimo Giorno - Fonseca e i Brasiliani</h2>
+      <h2 id="capitolo-4-lultimo-giorno-fonseca-e-i-brasiliani">Capitolo 4: L’Ultimo Giorno - Fonseca e i Brasiliani</h2>
       <p>La notte passa rapida, le dinamiche sono simili alla precedente.</p>
       <p>Anche la mattina è molto simile, con la differenza che per vari tratti ci sono stati degli acquazzoni.</p>
       <p>Se il giorno prima si moriva di caldo, oggi il meteo ci tiene a ricordarci che dobbiamo stare con i piedi per terra, che siamo pur sempre nel Regno Unito.</p>
@@ -212,7 +221,7 @@
       <p>E già dopo il riscaldamento capisco che è un’esperienza da fare almeno una volta nella vita.</p>
       <p>Non tanto per lui – che comunque ha un dritto spaventoso, capace di far fare alla pallina un suono diverso quando accelera, di "spaccare" la palla – quanto piuttosto per il tifo che Fonseca riesce a generare, indipendentemente da dove giochi.</p>
       <figure class="alta"><img src="/img/storie/queue-fonseca.webp" srcset="/img/storie/queue-fonseca-m.webp 900w, /img/storie/queue-fonseca.webp 1292w" sizes="(max-width:720px) calc(100vw - 40px), 525px" alt="João Fonseca colpisce di dritto su un campo esterno di Wimbledon" width="1292" height="1723" loading="lazy"><figcaption>Il dritto di Fonseca.</figcaption></figure>
-      <h3>La Magia del Tifo Brasiliano</h3>
+      <h3 id="la-magia-del-tifo-brasiliano">La Magia del Tifo Brasiliano</h3>
       <p>Il campo 12 è il quinto per capienza dopo Centrale, 1, 2 e 3.</p>
       <p>Posti a sedere: circa 2000.<br>Almeno 1800 tifano Fonseca.</p>
       <p>E almeno la metà sono brasiliani.</p>
@@ -228,7 +237,7 @@
       <p>Campo in delirio.</p>
       <p>Io sono soddisfatto a livelli irreali.</p>
       <p>Sapevo che questa sarebbe stata l’ultima partita che avrei visto quest’anno ai Championships e non ha tradito le attese.</p>
-      <h2>Epilogo: I Saluti e le Candele all’Erba</h2>
+      <h2 id="epilogo-i-saluti-e-le-candele-allerba">Epilogo: I Saluti e le Candele all’Erba</h2>
       <p>Saluto Phil e James, ci diamo appuntamento all’anno prossimo.</p>
       <p>Mi faccio un giro malinconico per tutto il site.</p>
       <p>Come ultima cosa faccio un salto allo shop e scopro che oltre agli asciugamani, ai completini, alle magliette, alle felpe ed ai souvenir vari vendono anche delle candele al profumo – e non sto scherzando – di erba di Wimbledon appena tagliata.</p>
@@ -250,8 +259,8 @@
     <aside class="fine">
       <p class="nota"><span translate="no">Tennis Radar</span> è la newsletter indipendente che ho lanciato il 14 aprile 2025.</p>
       <div class="cta">
-        <a class="btn fill" href="/storie/mia-sorella-ha-vinto-lo-scudetto/">Leggi anche: Mia sorella ha vinto lo scudetto</a>
-        <a class="btn" href="/#storie">Tutte le storie</a>
+        <a class="btn fill" href="/storie/giulia-organizzatrice-wta125-roma/">Leggi anche: L’intervista a Giulia, WTA125 di Roma</a>
+        <a class="btn" href="/storie/">Tutte le storie</a>
       </div>
     </aside>
   </main>

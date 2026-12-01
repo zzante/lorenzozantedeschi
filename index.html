@@ -185,7 +185,10 @@
     .hbar i{display:block;height:100%;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left}
 
     /* storie */
-    #storie .head{padding:18vh var(--gutter) 40px}
+    #storie .head{padding:18vh var(--gutter) 40px;display:flex;align-items:baseline;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+    #storie .tutte{position:relative;font-weight:600;white-space:nowrap;border-bottom:1px solid var(--ball);padding-bottom:4px;transition:color .25s}
+    #storie .tutte::after{content:'';position:absolute;inset:-12px -10px}
+    @media (hover:hover){#storie .tutte:hover{color:var(--ball)}}
     #storie h2{font-size:clamp(40px,6vw,96px)}
     .story{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:var(--grass);color:var(--paper);--dim:0}
     .story::after{content:'';position:absolute;inset:0;background:var(--ink);opacity:var(--dim);pointer-events:none;z-index:2}
@@ -461,7 +464,7 @@
   </section>
 
   <section id="storie" data-bg="#0b0d10" data-fg="#f3f2ec">
-    <div class="head"><h2 class="display">Storie</h2></div>
+    <div class="head"><h2 class="display">Storie</h2><a class="tutte" href="/storie/">Tutti i racconti</a></div>
     <div class="deck">
     <article class="story s-grass">
       <figure><picture><source media="(max-width:900px)" srcset="img/tende-queue-m.webp" width="1080" height="1120"><img src="img/tende-queue.webp" alt="Le tende della Queue di Wimbledon al tramonto" width="1543" height="1600" loading="lazy"></picture></figure>
