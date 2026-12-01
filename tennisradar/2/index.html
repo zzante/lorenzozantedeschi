@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A modo loro · Tennis Radar #2 · Lorenzo Zantedeschi</title>
+  <meta name="description" content="Tennis Radar #2, la newsletter di Lorenzo Zantedeschi, uscito il 3 maggio 2025.">
+  <meta name="author" content="Lorenzo Zantedeschi">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A modo loro · Tennis Radar #2">
+  <meta property="og:description" content="Tennis Radar #2, la newsletter di Lorenzo Zantedeschi, uscito il 3 maggio 2025.">
+  <meta property="og:image" content="https://lorenzozantedeschi.it/img/tennisradar/2-copertina.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://lorenzozantedeschi.it/tennisradar/2/">
+  <meta property="og:site_name" content="Lorenzo Zantedeschi">
+  <meta property="og:locale" content="it_IT">
+  <meta property="article:published_time" content="2025-05-03">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://lorenzozantedeschi.it/tennisradar/2/">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <!-- Un link per carattere: con due f[] nella stessa richiesta Fontshare rende solo il primo. -->
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1,2&display=swap" rel="stylesheet">
+  <style>
+    /* lorenzozantedeschi.it/storie/ · i racconti usciti su Tennis Radar, dentro il sito. Pagina generata da tools/storie-tr.py: non si modifica a mano. */
+    :root{--ink:#0b0d10;--paper:#f3f2ec;--grigio:#63625c;--ball:#dcff3b;--accento:#1c5940;
+      --display:'Clash Display','Arial Narrow',sans-serif;--text:'Satoshi',system-ui,sans-serif;
+      --ease:cubic-bezier(.22,1,.36,1);--gutter:clamp(20px,4vw,64px);--col:680px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-text-size-adjust:100%;color-scheme:light;touch-action:manipulation;scroll-padding-top:76px}
+    a,button{touch-action:manipulation}
+    body{background:var(--paper);color:var(--ink);font-family:var(--text);font-size:19px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    img,video{display:block;max-width:100%;height:auto}
+    :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+    .skip{position:fixed;left:12px;top:-64px;z-index:120;padding:10px 14px;border-radius:8px;background:var(--paper);color:var(--ink);font-weight:600;font-size:14px;transition:top .2s}
+    .skip:focus{top:12px}
+    .nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--gutter);min-height:60px;background:var(--ink);color:var(--paper)}
+    .nav a{text-decoration:none;padding:14px 0}
+    .nav .brand{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+    .nav .back{position:relative;font-size:14px;font-weight:500;white-space:nowrap}
+    .nav .back::after{content:'';position:absolute;left:0;right:0;bottom:12px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+    .nav .back:hover::after{transform:scaleX(1);transform-origin:left}
+    .testa{background:var(--accento);color:var(--paper);padding:clamp(52px,9vw,112px) var(--gutter) clamp(40px,6vw,72px)}
+    .testa > *{max-width:var(--col);margin-left:auto;margin-right:auto}
+    .testa .k{font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--ball)}
+    .testa h1{margin-top:16px;font-family:var(--display);font-weight:600;font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+    .testa .sub{margin-top:20px;font-family:var(--display);font-weight:500;font-size:clamp(20px,2.4vw,26px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+    .btn{display:inline-flex;align-items:center;padding:15px 24px;border-radius:28px;border:1px solid currentColor;font-weight:600;font-size:15px;line-height:1.3;text-decoration:none;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+    .btn.fill{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+    .btn.fill:hover{background:var(--accento);border-color:var(--accento)}
+    .btn:not(.fill):hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+    /* quanto hai letto: una riga lime sotto la barra, dove il browser lo sa fare senza script */
+    .nav::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ball);transform:scaleX(0);transform-origin:0 50%}
+    @supports (animation-timeline:scroll()){
+      .nav::after{animation:letto linear both;animation-timeline:scroll(root)}
+      @keyframes letto{to{transform:scaleX(1)}}
+    }
+    .testa .uscita{display:flex;align-items:center;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid rgba(243,242,236,.28);font-size:15px;line-height:1.4}
+    .testa .uscita img{width:34px;height:34px;flex:none}
+    .testo{max-width:calc(var(--col) + 2 * var(--gutter));margin:0 auto;padding:clamp(36px,6vw,64px) var(--gutter) clamp(48px,7vw,88px)}
+    .testo p{margin-top:1.05em;text-wrap:pretty}
+    .testo > :first-child{margin-top:0}
+    .testo h2,.testo h3{font-family:var(--display);font-weight:600;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+    .testo h2{margin:2.3em 0 .1em;font-size:clamp(26px,3.6vw,36px)}
+    .testo h3{margin:2em 0 .1em;font-size:clamp(21px,2.6vw,26px)}
+    .testo strong{font-weight:700}
+    .testo a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+    .testo a:hover{text-decoration-thickness:2px}
+    .testo a.btn{text-decoration:none}
+    .testo ul{margin-top:1.05em;padding-left:1.15em}
+    .testo li{margin-top:.5em}
+    .testo li::marker{color:var(--accento)}
+    .testo figure{margin:2.2em 0}
+    .testo figure img,.testo figure video{background:#ddd9cf}
+    .testo figure.alta img{width:auto;max-height:min(72svh,700px);margin:0 auto}
+    .testo figure.larga{width:min(920px,100vw - 2 * var(--gutter));margin-left:50%;transform:translateX(-50%)}
+    .testo figure.larga img{width:100%}
+    .testo figure.clip video{width:min(100%,520px);margin:0 auto}
+    .testo figcaption{margin-top:10px;font-size:14px;line-height:1.4;color:var(--grigio);text-align:center}
+    .testo blockquote.tweet{margin:1.7em 0;padding:18px 22px 16px;border-left:3px solid var(--accento);border-radius:0 12px 12px 0;background:rgba(11,13,16,.05)}
+    .testo blockquote.tweet p{margin:0}
+    .testo blockquote.tweet footer{margin-top:10px;font-size:14px;line-height:1.4;color:var(--grigio)}
+    .testo figure.video{max-width:520px;margin-left:auto;margin-right:auto}
+    .testo figure.video .fermo{position:relative;display:block}
+    .testo figure.video .fermo img{width:100%}
+    .testo figure.video .fermo i{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(11,13,16,.82)}
+    .testo figure.video .fermo i::after{content:'';position:absolute;left:25px;top:20px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent var(--paper)}
+    .fine{max-width:calc(var(--col) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter) clamp(64px,9vw,120px)}
+    .fine .nota{padding-top:28px;border-top:1px solid rgba(11,13,16,.16);font-size:16px;line-height:1.5;color:var(--grigio)}
+    .fine .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    @media (max-width:600px){
+      body{font-size:18px;line-height:1.62}
+      .nav .brand{font-size:17px}
+      .btn{padding:14px 20px}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition:none!important}.nav::after{animation:none}}
+    /* in più, per i numeri settimanali: divisori, titoli di sezione in maiuscolo, citazioni, schermate, copertina */
+    .testo hr{height:1px;border:0;background:rgba(11,13,16,.16);margin:2.4em 0}
+    .testo hr + h2,.testo hr + h3{margin-top:0}
+    .testo h2{font-size:clamp(22px,2.9vw,29px);line-height:1.14}
+    .testo h3{font-size:clamp(20px,2.4vw,24px);line-height:1.16}
+    .testo ol{margin-top:1.05em;padding-left:1.4em}
+    .testo ol.due{columns:2;column-gap:40px}
+    .testo ol.due li{break-inside:avoid}
+    .testo ol.due li:first-child{margin-top:0}
+    .testo blockquote.cit{margin:1.7em 0;padding:2px 0 2px 22px;border-left:3px solid var(--accento);font-family:var(--display);font-weight:500;font-size:clamp(21px,2.6vw,26px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+    .testo blockquote.cit p{margin:0}
+    .testo blockquote.cit p + p{margin-top:.5em}
+    .testo blockquote.cit em{font-style:normal}
+    .testo blockquote.cit strong{font-weight:inherit}
+    .testo blockquote.brano{margin:1.7em 0;padding:18px 22px;border-left:3px solid var(--accento);border-radius:0 12px 12px 0;background:rgba(11,13,16,.05)}
+    .testo blockquote.brano p:first-child{margin-top:0}
+    .testo blockquote.tweet p + p{margin-top:.55em}
+    .testo blockquote.tweet img{width:min(100%,var(--w),calc(420px * var(--r)));margin-top:14px;border-radius:8px}
+    .testo blockquote.tweet footer span{font-weight:400}
+    /* le foto in piedi e le schermate hanno la larghezza calcolata dalle proporzioni (--r) e mai oltre la loro misura
+       vera (--w): così il posto è riservato prima che la foto arrivi e la pagina non salta mentre si scorre */
+    .testo figure > a{display:block}
+    .testo figure.alta > img,.testo figure.alta > a{width:min(100%,var(--w),calc(min(72svh,700px) * var(--r)));max-height:none;margin:0 auto}
+    .testo figure.schermata > img,.testo figure.schermata > a{width:min(100%,520px,var(--w),calc(min(80svh,720px) * var(--r)));margin:0 auto}
+    .testo figure.alta a img,.testo figure.schermata a img{width:100%;max-height:none}
+    .testo figure.schermata img{border-radius:12px;box-shadow:0 0 0 1px rgba(11,13,16,.14)}
+    .testo figure.copertina img{width:100%;border-radius:12px}
+    /* le letture consigliate: una scheda con foto, titolo, due righe e la fonte */
+    .testo .scheda{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:16px 22px;align-items:start;margin:1.1em 0;padding:16px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(11,13,16,.1)}
+    .testo .scheda .foto{display:block;overflow:hidden;border-radius:8px;background:#ddd9cf}
+    .testo .scheda .foto img{width:100%;aspect-ratio:3/2;object-fit:cover}
+    .testo .scheda p{margin:0;font-size:16px;line-height:1.5}
+    .testo .scheda .t{font-family:var(--display);font-weight:600;font-size:18px;line-height:1.2;text-wrap:balance}
+    .testo .scheda .t a{text-decoration:none}
+    .testo .scheda .t a:hover{text-decoration:underline;text-decoration-thickness:2px}
+    .testo .scheda .t + p{margin-top:8px}
+    .testo .scheda .fonte{margin-top:10px;font-size:14px;color:var(--grigio)}
+    .testo .scheda.pila{display:block}
+    .testo .scheda.pila p + p{margin-top:10px}
+    .testo .scheda.pila figure{margin:14px auto}
+    @media (max-width:600px){
+      .testo .scheda{grid-template-columns:1fr}
+      .testo ol.due{columns:1}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#testo">Vai al testo</a>
+  <header class="nav">
+    <a class="brand" href="/">Lorenzo Zantedeschi</a>
+    <a class="back" href="/tennisradar/" translate="no">Tennis Radar</a>
+  </header>
+  <main>
+    <article>
+      <header class="testa">
+        <p class="k"><span translate="no">Tennis Radar</span> · #2</p>
+        <h1>A modo loro</h1>
+        <p class="uscita"><img src="/img/storie/tennis-radar-logo.webp" alt="" width="34" height="34"><span>Uscito il 3 maggio 2025</span></p>
+      </header>
+      <div class="testo" id="testo" tabindex="-1">
+      <figure class="copertina"><img src="/img/tennisradar/2-copertina.webp" srcset="/img/tennisradar/2-copertina-m.webp 720w, /img/tennisradar/2-copertina.webp 1200w" sizes="(max-width:720px) calc(100vw - 40px), 680px" alt="La copertina di Tennis Radar #2" width="1200" height="630" fetchpriority="high"></figure>
+      <p>Buon sabato e bentornato su Tennis Radar.</p>
+      <p>Andiamo subito al sodo: sette giorni fa c’erano cinque italiani in gara a Madrid e io avevo preventivato vincessero solo due di loro (Berrettini e Musetti), ma Arnaldi ha sorpreso tutti e ha battuto Djokovic, che avevo al fantatennis…</p>
+      <p>La mia intera squadra è stata eliminata entro la prima settimana di torneo, tranne Ruud che domani si gioca la finale contro Draper ma le chance di vittoria - mie e forse anche di Casper - sono decisamente basse.<br>Speriamo di fare meglio nella città eterna, tocca dare una svolta alla stagione.</p>
+      <p>Prima di parlare di Roma però facciamo un <strong>recap</strong> di quello che è successo in settimana:</p>
+      <p>Lunedì 28 aprile la Spagna (e non solo) si è spenta, e noi abbiamo imparato una nuova parola: <strong>apagón</strong>.<br><br>Purcell, giocatore australiano, vincitore di un paio di slam di doppio, è stato <strong>sospeso per 18 mesi</strong> per un paio di infusioni di vitamine che andavano ben oltre i limiti consentiti.<br>Nick Kyrgios, che tra l’altro dice che potrebbe tornare per il Roland Garros (ci crediamo?), lo difende e dice che è tutta una pagliacciata. Boh.<br><br>Nicolas Mahut, a 43 anni, ha annunciato il <strong>ritiro</strong>, che avverrà probabilmente al 1000 di Parigi in autunno.<br>I risultati maggiori li ha ottenuti in doppio: 5 slam, 2 ATP Finals, 7 1000, e numero 1 nel 2016. Ma gli amarcord se lo ricorderanno per un altro record, che ha la certezza di rimanere imbattuto: la sua sconfitta al quinto set per <strong>70-68</strong> contro John Isner a Wimbledon nel 2010, dopo oltre 11 ore di gioco divise in 3 giorni.<br><br><strong>Musetti</strong> entra finalmente in <strong>top 10</strong>, da lunedì sarà infatti almeno numero 9 (numero 8 se Ruud non vince Madrid).<br>Adesso abbiamo 2 italiani tra i primi dieci giocatori del mondo, gli stessi due italiani che guarda caso 6 anni fa, nel 2019, si erano sfidati nel torneo di pre-qualificazioni degli Internazionali. Vinse Sinner 6-3 al terzo dopo oltre 2 ore e mezza di match e due tiebreak.</p>
+      <p>Io ero là, a vederla dal vivo, seduto su quei gradoni bianchi del Pietrangeli, che con il sole di mezzogiorno solo a guardarli ti fanno perdere un paio di diottrie.<br>Ero la con un amico (se stai leggendo, ciao Bingo) che non seguiva molto il tennis e ricordo di avergli detto “<em>zio, tra qualche anno potrai dire di aver visto Sinner e Musetti quando ancora non erano nessuno</em>”.</p>
+      <p>Ed eccoci qua.<br><br>Ah, Sinner ha lanciato la sua tanto attesa <strong>fondazione</strong>, quasi una scelta obbligata per chi già sa che sarà il volto del tennis per i prossimi 10-15 anni.<br>Non approfondisco perché qui sotto trovi la sua intervista al TG1 di qualche giorno fa, dove tra le altre cose, parla anche di questo.<br><br>Prima del <strong>mio pezzo</strong> sulla docuserie di Netflix su Alcaraz - non me ne sono dimenticato, l’avevo promesso la scorsa settimana - parliamo brevemente di Roma.<br><br>Gli Internazionali infatti inizieranno lunedì 5 con le qualificazioni e mercoledì 7 maggio con il primo turno di tabellone principale.<br>Nole ha già dato forfeit, Carlos è ancora in dubbio e al momento non ha dato aggiornamenti, tornerà Jannik e sono state date un sacco di wildcard ad un sacco di italiani.</p>
+      <p><strong>Ecco il listone:</strong><br><br>ATP MAIN DRAW -&gt; Fognini. Gigante, Nardi, Passaro, Cinà.</p>
+      <p>ATP QUALI -&gt; Arnaboldi, Zeppieri, Basile, Vasamì ed uno tra Piraino e Pieri.<br><br>WTA MAIN DRAW -&gt; Brancaccio, Cocciaretto, Errani, Pedone, Stefanini, Grant, Zucchini, Urgesi .</p>
+      <p>WTA QUALI -&gt; Pigato, Abbagnato, Di Sarra, Raggi.<br><br>Se qualcuno sopravviverà al prossimo sabato magari approfondiremo le loro storie.</p>
+      <hr>
+      <p>Ok parliamo finalmente di “<strong>Carlos Alcaraz: a modo mio</strong>”.</p>
+      <p>Per prima cosa va guardato in lingua originale. No, non voglio flexare che ho una quasi laurea in lingue e che sarò un quasi disoccupato (🥲), ma non so te ma i documentari, soprattutto quelli che parlano di personaggi che sento parlare spesso nella loro lingua madre, o in inglese, a interviste, conferenze stampa o incontri, mi hanno sempre stranito vederli doppiati. Ho avuto la stessa sensazione anche ai tempi di Break Point (la serie, sempre di Netflix, che emulava quanto già fatto con Formula 1: Drive to Survive, ma in salsa tennis).</p>
+      <p>Detto questo la docuserie su Carlitos mi è piaciuta, fa vedere un lato più umano di una persona che in fin dei conti è un appena ventenne come lo siamo - o come lo siamo stati - noi. A tratti mi ha pure fatto tenerezza, mi sono emozionato e mi ha commosso, perché lui, ma anche chi gli sta intorno, parlano dei sacrifici fatti e della vita particolare che hanno scelto di fare per inseguire un sogno, loro o di un ragazzino da Murcia.<br>Mi ha fatto capire, se ancora ce ne fosse bisogno, che non c’è un modo corretto di vivere la vita, che la <em>normalità</em> che ci viene insegnata a scuola in fin dei conti poi nel <em>mondo dei grandi</em> non esiste. Ognuno ha il suo perché, ognuno vive a modo suo, ognuno ha il suo ikigai, come dicono i giapponesi.</p>
+      <p>Ed ogni stile di vita ha il suo rovescio della medaglia. Sì, anche quello di un ragazzo che a 20 anni guadagna milioni di dollari giocando a tennis ha i suoi lati negativi, i suoi sacrifici. Privarsi di un’adolescenza classica per inseguire un sogno, vedere la famiglia solo qualche settimana all’anno, essere sempre in giro tra aerei, hotel, tornei, interviste e obblighi degli sponsor.</p>
+      <p>Insomma ogni tanto ci si dimentica che anche le persone più al centro dell’attenzione sono esseri umani, e probabilmente hanno gli stessi bisogni di tutti noi, anche se a vederli da fuori non sembra.</p>
+      <p>La scelta di Alcaraz di <em>vivere alla sua maniera</em> è un po’ il riassunto di tutto questo, è un inno alla libertà, al fare le proprie scelte, giuste o sbagliate che siano. Lui è lui, non è l’erede di nessuno, non vuole essere <em>schiavo del tennis</em>, vuole scrivere la propria storia e farlo a modo suo, appunto.</p>
+      <p>Inutile dire quindi che vi consiglio la visione e vi dirò di più, penso servirebbero altri prodotti di questo tipo per umanizzare ulteriormente personaggi, o meglio persone, che da fuori appaiono invincibili e con una vita perfetta. Carlos, alla fine, non è altro che un ragazzo poco più che ventenne molto bravo a giocare a tennis. Ed ognuno di noi ha più tratti in comune con lui di quanto non pensi.</p>
+      <p>Per approfondire ulteriormente il tema ti lascio anche un articolo nella selezione di questa settimana che guarda alla docuserie con occhio più critico, più da “mossa di marketing” e “cosa vuole far passare il team di alcaraz con questo docuserie”. Io sono un romantico sognatore, mentre The Athletic no.</p>
+      <p>Ah, dopo la selezione degli articoli trovi la consueta sezione con i match da non perdere. L’ho spostata lì.</p>
+      <hr>
+      <div class="scheda"><a class="foto" href="https://www.puntodebreak.com/2025/04/29/marc-lopez-quiero-demostrarme-no-entrenar-rafa" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/tennisradar/2-01.webp" alt="" width="720" height="405" loading="lazy"></a><div><p class="t"><a href="https://www.puntodebreak.com/2025/04/29/marc-lopez-quiero-demostrarme-no-entrenar-rafa" target="_blank" rel="noopener">MARC LÓPEZ: “QUIERO DEMOSTRARME QUE NO SOLO PUEDO ENTRENAR A RAFA”</a></p><p>In questa lunga intervista Marc López (attuale coach di Paolini) parla a cuore aperto del suo futuro, dopo l’esperienza con Nadal, e del suo percorso con Jasmine. Racconta le difficoltà emotive di lavorare al fianco di un’icona, ma anche il desiderio di dimostrare di essere un coach valido a prescindere dal nome del suo allievo. Un’intervista sincera, tra orgoglio e vulnerabilità, che racconta un aspetto del tennis spesso poco visibile.</p><p class="fonte">fonte: <em>PUNTO DE BREAK</em></p></div></div>
+      <div class="scheda"><a class="foto" href="https://www.nytimes.com/athletic/6320584/2025/04/30/tennis-electronic-line-calling-clay-ball-marks-umpires/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/tennisradar/2-02.webp" alt="" width="720" height="360" loading="lazy"></a><div><p class="t"><a href="https://www.nytimes.com/athletic/6320584/2025/04/30/tennis-electronic-line-calling-clay-ball-marks-umpires/" target="_blank" rel="noopener">TENNIS ADOPTED ELECTRONIC LINE CALLING ON CLAY AND CREATED A BALL-MARK MONSTER</a></p><p>Sul rosso vale ancora “il segno”, ma per quanto? L’articolo analizza i limiti del sistema tradizionale di giudizio sulla terra battuta, mettendolo a confronto con la precisione (e le controversie) del challenge elettronico. Tra nostalgia, tecnologia e possibili cambiamenti, una riflessione su come potrebbe evolversi l’arbitraggio nei prossimi anni.</p><p class="fonte">fonte: <em>THE ATHLETIC</em></p></div></div>
+      <div class="scheda"><a class="foto" href="https://www.nytimes.com/athletic/6304336/2025/04/24/carlos-alcaraz-my-way-netflix-review-analysis/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/tennisradar/2-03.webp" alt="" width="720" height="479" loading="lazy"></a><div><p class="t"><a href="https://www.nytimes.com/athletic/6304336/2025/04/24/carlos-alcaraz-my-way-netflix-review-analysis/" target="_blank" rel="noopener">WHAT CARLOS ALCARAZ’S “MY WAY” NETFLIX DOCUSERIES SAYS ABOUT HIS TENNIS PRESENT AND FUTURE</a></p><p>L’articolo di The Athletic che dicevo, cerca di rispondere alla domanda: cosa vuole raccontarci davvero il team di Alcaraz? Analizza la narrazione dietro “Carlos Alcaraz: a modo mio” con occhio critico: un prodotto per avvicinare il pubblico o un’operazione di marketing ben orchestrata? Se ti è piaciuto il documentario, leggere questo ti darà una prospettiva molto diversa.</p><p class="fonte">fonte: <em>THE ATHLETIC</em></p></div></div>
+      <p>Qui, invece, trovi l’intervista a Sinner del TG1 di cui parlavo prima. Jannik sembra carico e voglioso di tornare, magari anche per togliersi qualche sassolino dalla scarpa.</p>
+      <figure class="video"><a class="fermo" href="https://www.youtube.com/watch?v=4hoHC_YLIiA&amp;t=1158s" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/tennisradar/2-video-4hoHC_YLIiA.webp" alt="" width="1040" height="585" loading="lazy"><i></i></a><figcaption><a href="https://www.youtube.com/watch?v=4hoHC_YLIiA&amp;t=1158s" target="_blank" rel="noopener">Jannik Sinner - Intervista completa TG1 prima del ritorno agli Internazionali BNL d’Italia 2025 🦊👊🏻</a> · YouTube</figcaption></figure>
+      <p>Infine ecco i match del weekend da non perdere:<br><br>Finale Madrid femminile → <strong>Sabalenka-Gauff</strong> oggi alle 18:30</p>
+      <p>Finale Madrid maschile → <strong>Draper-Ruud</strong> domani alle 18:30</p>
+      <p>Poi scendendo di categoria meritano una menzione la semifinale delle ore 16:00 al Challenger di Estoril → <strong>Pellegrino-Vukic</strong> con l’italiano che, partendo dalle quali, ha battuto anche Auger-Aliassime e Jarry per arrivare qui. Forza Pelle!</p>
+      <p>E, in nome della parità di genere, la semi del WTA125 di Saint-Malo alle 12:00 → <strong>Osaka-Jeanjean</strong> con Naomi che è scesa di livello per provare a mettere qualche vittoria di fila nelle gambe.</p>
+      <hr>
+      <p>Per oggi è tutto.<br>Ci sentiamo sabato prossimo!</p>
+      </div>
+    </article>
+    <aside class="fine">
+      <p class="nota"><span translate="no">Tennis Radar</span> è la newsletter indipendente che ho lanciato il 14 aprile 2025.</p>
+      <div class="cta">
+        <a class="btn fill" href="/tennisradar/3/">Numero successivo: #3</a>
+        <a class="btn" href="/tennisradar/1/">Numero precedente: #1</a>
+        <a class="btn" href="/tennisradar/">Tutti i numeri</a>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

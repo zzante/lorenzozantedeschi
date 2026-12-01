@@ -107,19 +107,44 @@
     .testo h2{font-size:clamp(22px,2.9vw,29px);line-height:1.14}
     .testo h3{font-size:clamp(20px,2.4vw,24px);line-height:1.16}
     .testo ol{margin-top:1.05em;padding-left:1.4em}
+    .testo ol.due{columns:2;column-gap:40px}
+    .testo ol.due li{break-inside:avoid}
+    .testo ol.due li:first-child{margin-top:0}
     .testo blockquote.cit{margin:1.7em 0;padding:2px 0 2px 22px;border-left:3px solid var(--accento);font-family:var(--display);font-weight:500;font-size:clamp(21px,2.6vw,26px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
     .testo blockquote.cit p{margin:0}
     .testo blockquote.cit p + p{margin-top:.5em}
     .testo blockquote.cit em{font-style:normal}
     .testo blockquote.cit strong{font-weight:inherit}
+    .testo blockquote.brano{margin:1.7em 0;padding:18px 22px;border-left:3px solid var(--accento);border-radius:0 12px 12px 0;background:rgba(11,13,16,.05)}
+    .testo blockquote.brano p:first-child{margin-top:0}
+    .testo blockquote.tweet p + p{margin-top:.55em}
+    .testo blockquote.tweet img{width:min(100%,var(--w),calc(420px * var(--r)));margin-top:14px;border-radius:8px}
+    .testo blockquote.tweet footer span{font-weight:400}
     /* le foto in piedi e le schermate hanno la larghezza calcolata dalle proporzioni (--r) e mai oltre la loro misura
        vera (--w): così il posto è riservato prima che la foto arrivi e la pagina non salta mentre si scorre */
-    .testo figure a{display:block}
+    .testo figure > a{display:block}
     .testo figure.alta > img,.testo figure.alta > a{width:min(100%,var(--w),calc(min(72svh,700px) * var(--r)));max-height:none;margin:0 auto}
     .testo figure.schermata > img,.testo figure.schermata > a{width:min(100%,520px,var(--w),calc(min(80svh,720px) * var(--r)));margin:0 auto}
     .testo figure.alta a img,.testo figure.schermata a img{width:100%;max-height:none}
     .testo figure.schermata img{border-radius:12px;box-shadow:0 0 0 1px rgba(11,13,16,.14)}
     .testo figure.copertina img{width:100%;border-radius:12px}
+    /* le letture consigliate: una scheda con foto, titolo, due righe e la fonte */
+    .testo .scheda{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:16px 22px;align-items:start;margin:1.1em 0;padding:16px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(11,13,16,.1)}
+    .testo .scheda .foto{display:block;overflow:hidden;border-radius:8px;background:#ddd9cf}
+    .testo .scheda .foto img{width:100%;aspect-ratio:3/2;object-fit:cover}
+    .testo .scheda p{margin:0;font-size:16px;line-height:1.5}
+    .testo .scheda .t{font-family:var(--display);font-weight:600;font-size:18px;line-height:1.2;text-wrap:balance}
+    .testo .scheda .t a{text-decoration:none}
+    .testo .scheda .t a:hover{text-decoration:underline;text-decoration-thickness:2px}
+    .testo .scheda .t + p{margin-top:8px}
+    .testo .scheda .fonte{margin-top:10px;font-size:14px;color:var(--grigio)}
+    .testo .scheda.pila{display:block}
+    .testo .scheda.pila p + p{margin-top:10px}
+    .testo .scheda.pila figure{margin:14px auto}
+    @media (max-width:600px){
+      .testo .scheda{grid-template-columns:1fr}
+      .testo ol.due{columns:1}
+    }
   </style>
 </head>
 <body>
@@ -169,7 +194,7 @@
       <p>C’è chi dice che l’abbia sparata grossa ma chissà, d’altronde anno dopo anno l’Australian Open si rivela sempre <strong>lo slam più avanguardista di tutti.</strong></p>
       <figure class="larga"><a href="https://www.youtube.com/watch?v=69CCqjPNc6o" target="_blank" rel="noopener"><img src="/img/tennisradar/s02e03-04.webp" srcset="/img/tennisradar/s02e03-04-m.webp 800w, /img/tennisradar/s02e03-04.webp 1440w" sizes="(max-width:960px) calc(100vw - 40px), 920px" alt="La sagoma di Elena Rybakina con la coppa in mano, in controluce davanti a un grande cerchio di luce" width="1440" height="1032" loading="lazy"></a><figcaption>Daphne e Elena (si la coppa ha un nome proprio)</figcaption></figure>
       <p>Infine, dato il mio interesse per la sempre attenta ricerca di nuove stelle, chiudo la sezione citando anche la vincitrice dell’Australian Open Junior femminile: <strong>Ksenia Efremova</strong>.</p>
-      <p>Francese di origini russe, si allena nell’accademia di Mouratoglou da svariati anni e chi mi conosce sa che la monitoro da prima del covid, mentre chi non mi conosce ma segue Tennis Radar dagli inizi sa che ne avevo parlato nel <a href="https://www.tennisradar.it/p/tennis-radar-volume-4" target="_blank" rel="noopener">numero del 17 maggio 2025</a> quando le era stata data una wildcard per le quali del Roland Garros.<br>Ora con questa vittoria sarà sotto agli occhi — e sulla bocca — di tutti.<br>Ma voi potrete dire <em>“io la conosco da prima”</em> 😎</p>
+      <p>Francese di origini russe, si allena nell’accademia di Mouratoglou da svariati anni e chi mi conosce sa che la monitoro da prima del covid, mentre chi non mi conosce ma segue Tennis Radar dagli inizi sa che ne avevo parlato nel <a href="/tennisradar/4/">numero del 17 maggio 2025</a> quando le era stata data una wildcard per le quali del Roland Garros.<br>Ora con questa vittoria sarà sotto agli occhi — e sulla bocca — di tutti.<br>Ma voi potrete dire <em>“io la conosco da prima”</em> 😎</p>
       <p>Con questa vittoria è diventata anche numero 1 del ranking junior e… non l’avevo ancora detto: <strong>ha solo 16 anni!</strong></p>
       <figure class="larga"><a href="https://www.youtube.com/watch?v=7QaDf8dJ4hI" target="_blank" rel="noopener"><img src="/img/tennisradar/s02e03-05.webp" srcset="/img/tennisradar/s02e03-05-m.webp 800w, /img/tennisradar/s02e03-05.webp 1440w" sizes="(max-width:960px) calc(100vw - 40px), 920px" alt="Ksenia Efremova bacia la coppa dell’Australian Open Junior" width="1440" height="958" loading="lazy"></a></figure>
       <hr>
