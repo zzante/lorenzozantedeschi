@@ -94,6 +94,8 @@
     .testo figure.video .fermo i::after{content:'';position:absolute;left:25px;top:20px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent var(--paper)}
     .fine{max-width:calc(var(--col) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter) clamp(64px,9vw,120px)}
     .fine .nota{padding-top:28px;border-top:1px solid rgba(11,13,16,.16);font-size:16px;line-height:1.5;color:var(--grigio)}
+    .fine .nota a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+    .fine .nota a:hover{text-decoration-thickness:2px}
     .fine .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
     @media (max-width:600px){
       body{font-size:18px;line-height:1.62}
@@ -167,7 +169,7 @@
       </div>
     </article>
     <aside class="fine">
-      <p class="nota"><span translate="no">Tennis Radar</span> è la newsletter indipendente che ho lanciato il 14 aprile 2025.</p>
+      <p class="nota"><a href="/tennisradar/" translate="no">Tennis Radar</a> è la newsletter indipendente che ho lanciato il 14 aprile 2025.</p>
       <div class="cta">
         <a class="btn fill" href="/storie/queue-di-wimbledon/">Leggi anche: La Queue di Wimbledon</a>
         <a class="btn" href="/storie/">Tutte le storie</a>

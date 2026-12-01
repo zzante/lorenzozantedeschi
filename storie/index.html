@@ -59,6 +59,8 @@
     .testa > *{max-width:920px}
     .testa h1{font-size:clamp(48px,9vw,112px);line-height:.95}
     .testa .sub{max-width:920px}
+    .testa .sub a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+    .testa .sub a:hover{text-decoration-thickness:2px}
     .elenco{list-style:none;max-width:calc(920px + 2 * var(--gutter));margin:0 auto;padding:clamp(20px,4vw,40px) var(--gutter) clamp(64px,9vw,120px)}
     .elenco li{border-bottom:1px solid rgba(11,13,16,.16)}
     .elenco a{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;padding:clamp(20px,3vw,32px) 0;text-decoration:none}
@@ -87,7 +89,7 @@
     <header class="testa">
       <p class="k">Racconti e interviste</p>
       <h1>Storie</h1>
-      <p class="sub">Cinque pezzi usciti su <span translate="no">Tennis Radar</span>, la newsletter indipendente che ho lanciato il 14 aprile 2025.</p>
+      <p class="sub">Cinque pezzi usciti su <a href="/tennisradar/" translate="no">Tennis Radar</a>, la newsletter indipendente che ho lanciato il 14 aprile 2025.</p>
     </header>
     <ul class="elenco" id="elenco" tabindex="-1">
       <li style="--c:#343c52"><a href="/storie/quella-volta-che-il-tennis-cambio-il-mondo/"><span class="f"><img src="/img/storie/mondo-mini.webp" alt="" width="640" height="336" loading="lazy"></span><span><span class="k">Racconti · Houston, 20 settembre 1973</span><span class="t">Quella volta che il tennis cambiò il mondo</span><span class="d">Billie Jean King contro Bobby Riggs, Houston, 20 settembre 1973: la vera Battle of the Sexes.</span></span></a></li>
