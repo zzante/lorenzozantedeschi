@@ -28,7 +28,7 @@
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" rel="stylesheet">
   <style>
     /* lorenzozantedeschi.it/tennisradar/ · indice di Tennis Radar. Pagina generata da tools/storie-tr.py: non si modifica a mano. */
-    :root{--ink:#0b0d10;--paper:#f3f2ec;--grigio:#63625c;--ball:#dcff3b;--accento:#0b0d10;
+    :root{--ink:#0b0d10;--paper:#f3f2ec;--grigio:#63625c;--ball:#dcff3b;--accento:#1c5940;
       --display:'Clash Display','Arial Narrow',sans-serif;--text:'Satoshi',system-ui,sans-serif;
       --ease:cubic-bezier(.22,1,.36,1);--gutter:clamp(20px,4vw,64px);--col:680px}
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -55,10 +55,16 @@
     .btn.fill{background:var(--ink);border-color:var(--ink);color:var(--paper)}
     .btn.fill:hover{background:var(--accento);border-color:var(--accento)}
     .btn:not(.fill):hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-    .testa{--accento:var(--ink)}
-    .testa > *{max-width:920px}
+    /* la testata ha il verde dei numeri (VERDE_TR), non il nero degli altri indici. Occhiello, banner e sottotitolo stanno
+       in una colonna larga come il banner (760px), al centro della pagina, con il testo a sinistra. Da 827px, dove il banner
+       smette di crescere, il sottotitolo è a 23px senza righe bilanciate: due righe, da un lato all'altro del banner. */
+    .testa > *{max-width:760px}
     .testa h1{margin-top:18px;font-size:0;line-height:0}
-    .testa h1 img{width:min(100%,760px);border-radius:14px}
+    .testa h1 img{width:100%;border-radius:14px;box-shadow:0 28px 60px -28px rgba(0,0,0,.6)}
+    .testa .sub{margin-top:28px}
+    @media (min-width:827px){
+      .testa .sub{font-size:23px;text-wrap:wrap}
+    }
     .stagione{max-width:calc(920px + 2 * var(--gutter));margin:0 auto;padding:clamp(40px,6vw,72px) var(--gutter) 0}
     .stagione h2{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.02em}
     .stagione .quando{margin-top:8px;font-size:15px;font-weight:500;color:var(--grigio)}
