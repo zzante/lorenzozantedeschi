@@ -71,8 +71,11 @@
     html.no-loader #loader{display:none}
 
     /* cursore */
-    #cursor{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:12px;height:12px;border-radius:50%;background:#fff;mix-blend-mode:difference;display:none}
-    @media (hover:hover) and (pointer:fine){#cursor{display:block}}
+    .cur{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:12px;height:12px;border-radius:50%;background:#fff;mix-blend-mode:difference;display:none}
+    /* il solo negativo tinge il pallino (rosa sul verde e sul petrolio): un secondo strato toglie il colore, un terzo alza il contrasto. Tre elementi fratelli, perché uno dentro l'altro non si fonderebbero con la pagina */
+    .cur.grigio{background:#808080;mix-blend-mode:saturation}
+    .cur.luce{background:#fff;mix-blend-mode:overlay}
+    @media (hover:hover) and (pointer:fine){.cur{display:block}}
 
     /* easter egg: la pallina che rimbalza e il nome del canale */
     .hero-text h1 .acc{cursor:pointer}
@@ -94,7 +97,9 @@
     .nav .top{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
     .nav.scrolled .top{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s,background .25s,color .25s,visibility 0s}
     .nav .top:hover{background:currentColor}
-    .nav .top:hover span{mix-blend-mode:difference;color:#fff}
+    /* la freccina piena prende il colore della barra: --nav-bg lo scrive coloriBarra() quando la barra cambia colore */
+    .nav .top span{transition:color .25s}
+    .nav .top:hover span{color:var(--nav-bg,var(--bg))}
     .nav .left{display:flex;align-items:center;gap:14px}
     .nav ul{display:flex;gap:28px;font-size:14px;font-weight:500;white-space:nowrap}
     .nav ul a{position:relative;padding:4px 0}
@@ -174,6 +179,9 @@
     .btn.fill span{mix-blend-mode:difference;color:#fff}
     .btn:hover{background:currentColor}
     .btn:hover span{mix-blend-mode:difference;color:#fff}
+    /* Veronica: il negativo del verde Liquorice è un rosa (#f5cccd), quindi qui il testo del tasto pieno prende il colore della scheda */
+    .p-ver .btn span{transition:color .3s var(--ease)}
+    .p-ver .btn.fill span,.p-ver .btn:hover span{mix-blend-mode:normal;color:var(--ver-bg)}
     .panel figure{position:relative;height:min(62svh,600px);overflow:hidden}
     .panel figure img{width:100%;height:100%;object-fit:cover}
     .panel figure figcaption{position:absolute;left:14px;bottom:14px;font-size:12px;color:#fff;background:rgba(11,13,16,.55);padding:5px 9px;border-radius:6px}
@@ -348,7 +356,7 @@
     }
     /* versione ferma (senza script, script non arrivati, «Riduci movimento»): niente loader né cursore, schede in colonna, storie una sotto l’altra, sezioni con il loro colore */
     html.static .tl{--line:1}
-    html.static #loader,html.static #cursor,html.static .hbar,html.static #storie .deck-nav{display:none}
+    html.static #loader,html.static .cur,html.static .hbar,html.static #storie .deck-nav{display:none}
     html.static #percorso{--bg:#f3f2ec;--fg:#0b0d10;background:var(--bg);color:var(--fg)}
     html.static #contatti{--bg:#1f4fd8;background:var(--bg)}
     @media (min-width:901px){
@@ -364,7 +372,7 @@
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 <div id="loader" aria-hidden="true"><div class="n">0</div></div>
-<div id="cursor" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div><div class="cur grigio" aria-hidden="true"></div><div class="cur luce" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="left">
@@ -588,7 +596,7 @@
   }
 
   /* cursore */
-  var cur = document.getElementById('cursor');
+  var cur = document.querySelectorAll('.cur');
   if(fine && !reduce){
     var cx = gsap.quickTo(cur, 'x', {duration: .18, ease: 'power3'}), cy = gsap.quickTo(cur, 'y', {duration: .18, ease: 'power3'});
     /* il pallino compare al primo movimento del mouse, non fermo nell'angolo */
@@ -663,6 +671,7 @@
 
   /* barra: sparisce scendendo, torna salendo */
   var nav = document.querySelector('.nav'), lastY = window.scrollY, navHidden = false;
+  function coloriBarra(testo, fondo, durata){ nav.style.setProperty('--nav-bg', fondo); gsap.to('.nav', {color: testo, backgroundColor: fondo, duration: durata, overwrite: 'auto'}); }
   function setNav(hide){ if(hide === navHidden) return; navHidden = hide; nav.classList.toggle('hide', hide); gsap.to(nav, {yPercent: hide ? -120 : 0, duration: .45, ease: 'power3.out', overwrite: 'auto'}); }
   window.addEventListener('scroll', function(){ var y = window.scrollY; nav.classList.toggle('scrolled', y > 80); if(y < 80){ setNav(false); } else if(y > lastY + 6){ setNav(true); } else if(y < lastY - 6){ setNav(false); } lastY = y; }, {passive: true});
 
@@ -715,13 +724,13 @@
       if(lenis){ lenis.scrollTo(y, {duration: .6}); } else { window.scrollTo(0, y); }
     });
     gsap.utils.toArray('.panel').forEach(function(p, i){
-      ScrollTrigger.create({trigger: p, containerAnimation: hTween, start: 'left 50%', end: 'right 50%', onToggle: function(s){ if(s.isActive){ var cs = getComputedStyle(p); gsap.to('.nav', {color: cs.color, backgroundColor: cs.backgroundColor, duration: .4, overwrite: 'auto'}); } }});
+      ScrollTrigger.create({trigger: p, containerAnimation: hTween, start: 'left 50%', end: 'right 50%', onToggle: function(s){ if(s.isActive){ var cs = getComputedStyle(p); coloriBarra(cs.color, cs.backgroundColor, .4); } }});
       var st = i === 0 ? {trigger: '#cosa', start: 'top 80%', toggleActions: 'play none none reverse'} : {trigger: p, containerAnimation: hTween, start: 'left 70%', toggleActions: 'play none none reverse'};
       gsap.from(p.querySelectorAll('.tags, .logo, .logo-img, .cad, .pausa, .desc, .cta'), {y: 40, opacity: 0, stagger: .08, duration: .8, ease: 'power3.out', scrollTrigger: st});
     });
   } else {
     gsap.utils.toArray('.panel').forEach(function(p){
-      ScrollTrigger.create({trigger: p, start: 'top 40px', end: 'bottom 40px', onToggle: function(s){ if(s.isActive){ var cs = getComputedStyle(p); gsap.to('.nav', {color: cs.color, backgroundColor: cs.backgroundColor, duration: .4, overwrite: 'auto'}); } }});
+      ScrollTrigger.create({trigger: p, start: 'top 40px', end: 'bottom 40px', onToggle: function(s){ if(s.isActive){ var cs = getComputedStyle(p); coloriBarra(cs.color, cs.backgroundColor, .4); } }});
       gsap.from(p.querySelectorAll('.tags, .logo, .logo-img, .cad, .pausa, .desc, .cta'), {y: 30, opacity: 0, stagger: .08, duration: .8, ease: 'power3.out', scrollTrigger: {trigger: p, start: 'top 75%'}});
     });
   }
@@ -729,7 +738,7 @@
   /* lo sfondo cambia colore con le sezioni */
   gsap.utils.toArray('[data-bg]').forEach(function(sec){
     var bg = sec.getAttribute('data-bg'), fg = sec.getAttribute('data-fg');
-    ScrollTrigger.create({trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: function(self){ if(self.isActive){ gsap.to(document.documentElement, {'--bg': bg, '--fg': fg, duration: .7, ease: 'power2.out', overwrite: 'auto'}); if(sec.id !== 'cosa'){ gsap.to('.nav', {color: fg, backgroundColor: bg, duration: .7, overwrite: 'auto'}); } } }});
+    ScrollTrigger.create({trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: function(self){ if(self.isActive){ gsap.to(document.documentElement, {'--bg': bg, '--fg': fg, duration: .7, ease: 'power2.out', overwrite: 'auto'}); if(sec.id !== 'cosa'){ coloriBarra(fg, bg, .7); } } }});
   });
 
   /* storie impilate */

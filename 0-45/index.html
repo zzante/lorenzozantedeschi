@@ -56,8 +56,11 @@
     body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
     /* cursore */
-    #cursor{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:12px;height:12px;border-radius:50%;background:#fff;mix-blend-mode:difference;display:none;opacity:0}
-    @media (hover:hover) and (pointer:fine){#cursor{display:block}}
+    .cur{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:12px;height:12px;border-radius:50%;background:#fff;mix-blend-mode:difference;display:none;opacity:0}
+    /* il solo negativo tinge il pallino (rosa sul verde e sul petrolio): un secondo strato toglie il colore, un terzo alza il contrasto. Tre elementi fratelli, perché uno dentro l'altro non si fonderebbero con la pagina */
+    .cur.grigio{background:#808080;mix-blend-mode:saturation}
+    .cur.luce{background:#fff;mix-blend-mode:overlay}
+    @media (hover:hover) and (pointer:fine){.cur{display:block}}
 
     /* barra */
     .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--gutter);color:var(--ink);background:var(--paper)}
@@ -206,7 +209,7 @@
 </head>
 <body>
 <a class="skip" href="#contenuto" target="_self">Vai al contenuto</a>
-<div id="cursor" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div><div class="cur grigio" aria-hidden="true"></div><div class="cur luce" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="left">
@@ -453,7 +456,7 @@
 
   /* cursore */
   if(fine){
-    var cur = document.getElementById('cursor');
+    var cur = document.querySelectorAll('.cur');
     var cx = gsap.quickTo(cur, 'x', {duration: .18, ease: 'power3'}), cy = gsap.quickTo(cur, 'y', {duration: .18, ease: 'power3'});
     gsap.set(cur, {xPercent: -50, yPercent: -50});
     var shown = false;
