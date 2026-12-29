@@ -20,6 +20,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://lorenzozantedeschi.it/">
   <meta name="theme-color" content="#0b0d10">
+  <!-- Chi sono, per i motori di ricerca (schema.org) -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://lorenzozantedeschi.it/#sito","url":"https://lorenzozantedeschi.it/","name":"Lorenzo Zantedeschi","inLanguage":"it","publisher":{"@id":"https://lorenzozantedeschi.it/#lorenzo"}},{"@type":"ProfilePage","@id":"https://lorenzozantedeschi.it/#pagina","url":"https://lorenzozantedeschi.it/","name":"Lorenzo Zantedeschi · Scrivo di tennis","inLanguage":"it","isPartOf":{"@id":"https://lorenzozantedeschi.it/#sito"},"mainEntity":{"@id":"https://lorenzozantedeschi.it/#lorenzo"}},{"@type":"Person","@id":"https://lorenzozantedeschi.it/#lorenzo","name":"Lorenzo Zantedeschi","url":"https://lorenzozantedeschi.it/","image":"https://lorenzozantedeschi.it/img/lorenzo-wimbledon.webp","description":"Autore di 0-45, la Newsletter tennis de L’Arena. Head of Content di Ace Cream, l’app del FantaTennis.","jobTitle":"Head of Content","worksFor":{"@type":"Organization","name":"Ace Cream","url":"https://www.ace-cream.com/"},"knowsAbout":["Tennis","Tennis italiano","Tennis a Verona"],"sameAs":["https://www.instagram.com/l_zantedeschi","https://www.linkedin.com/in/lorenzozantedeschi/"]},{"@type":"Periodical","@id":"https://lorenzozantedeschi.it/0-45/#newsletter","name":"0-45","url":"https://lorenzozantedeschi.it/0-45/","inLanguage":"it","description":"Il tennis con il prefisso di Verona.","author":{"@id":"https://lorenzozantedeschi.it/#lorenzo"},"publisher":{"@type":"NewsMediaOrganization","name":"L’Arena","url":"https://www.larena.it/"}}]}</script>
   <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -39,6 +41,7 @@
       --z45-red:#a62d26;--wine:#7b2338;--petrol:#0f4c5c;--ace-lime:#d8d84c;--ace-green:#0a3332;--ace-almond:#f8f6e8;--ver-bg:#e6e89a;--tb-cream:#f8f7eb;
       --bg:#0b0d10;--fg:#f3f2ec;
       --display:'Clash Display','Arial Narrow',sans-serif;--text:'Satoshi',system-ui,sans-serif;
+      --tl:#d2592d; /* terra delle date nella cronologia: diventa carta quando il fondo passa al blu */
       --cur-scuro:#dcff3b;--cur-chiaro:#d2592d; /* pallino del cursore: sui fondi scuri, sui fondi chiari */
       --ease:cubic-bezier(.22,1,.36,1);
       --gutter:clamp(20px,4vw,64px);
@@ -229,7 +232,7 @@
     #storie .deck-nav{display:none}
 
     /* percorso */
-    #percorso{padding:20vh var(--gutter);display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+    #percorso{--clay:var(--tl);padding:20vh var(--gutter);display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
     #percorso h2{font-size:clamp(40px,6vw,96px);position:sticky;top:120px;align-self:start}
     .tl{position:relative;padding-left:48px}
     .tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:color-mix(in srgb,currentColor 15%,transparent)}
@@ -425,7 +428,7 @@
   <section id="manifesto" data-foto data-bg="#1f6b3f" data-fg="#f3f2ec">
     <picture><source media="(max-width:900px)" srcset="img/centre-court-wimbledon-m.webp" width="900" height="1800"><img class="bg" src="img/centre-court-wimbledon.webp" alt="" width="2000" height="2240" loading="lazy"></picture>
     <p class="big">Se a 19 anni non mi fossi rotto i legamenti della caviglia, ora sarei al <span class="nb">Roland Garros</span> (da spettatore, chiaro). In compenso, sono stato tre volte a Wimbledon.</p>
-    <p class="sub">Da sempre appassionato di tennis, nel 2025 ho iniziato a raccontarlo: prima da solo, con <span class="nb" translate="no">Tennis Radar</span>, poi per L’Arena, con <span class="nb" translate="no">0-45</span>. In <span class="nb" translate="no">Ace Cream</span>, l’app del FantaTennis, faccio molto più che scrivere: guido tutti i contenuti, dall’app al blog, dalle newsletter ai video, fino ai format editoriali e con i partner. Da gennaio 2027 il tennis lo racconto anche sul mio profilo Instagram.</p>
+    <p class="sub">Da sempre appassionato di tennis, nel 2025 ho iniziato a raccontarlo: prima da solo, con <span class="nb" translate="no">Tennis Radar</span>, poi per L’Arena, con <span class="nb" translate="no">0-45</span>. In <span class="nb" translate="no">Ace Cream</span>, l’app del FantaTennis, faccio molto più che scrivere: guido tutti i contenuti, dall’app al blog, dalle newsletter ai video, fino ai format editoriali e con i partner. Il tennis lo racconto anche sul mio profilo Instagram.</p>
     <p class="cap">Centre Court, Wimbledon 2026</p>
   </section>
 
@@ -765,10 +768,11 @@
     });
   }
 
-  /* lo sfondo cambia colore con le sezioni */
+  /* lo sfondo cambia colore con le sezioni, poco sotto la metà dello schermo (55%). Fra cronologia e contatti a metà (50%): «Oggi» è già stato letto, le sue date diventano chiare insieme al resto e il titolo dei contatti esce solo a fondo cambiato */
   gsap.utils.toArray('[data-bg]').forEach(function(sec){
     var bg = sec.getAttribute('data-bg'), fg = sec.getAttribute('data-fg');
-    ScrollTrigger.create({trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: function(self){ if(self.isActive){ gsap.to(document.documentElement, {'--bg': bg, '--fg': fg, duration: .7, ease: 'power2.out', overwrite: 'auto'}); if(sec.id !== 'cosa'){ coloriBarra(fg, bg, .7); } } }});
+    var da = sec.id === 'contatti' ? 50 : 55, a = sec.id === 'percorso' ? 50 : 55, date = sec.id === 'contatti' ? fg : '#d2592d';
+    ScrollTrigger.create({trigger: sec, start: 'top ' + da + '%', end: 'bottom ' + a + '%', onToggle: function(self){ if(self.isActive){ gsap.to(document.documentElement, {'--bg': bg, '--fg': fg, '--tl': date, duration: .7, ease: 'power2.out', overwrite: 'auto'}); if(sec.id !== 'cosa'){ coloriBarra(fg, bg, .7); } } }});
   });
 
   /* storie impilate */
@@ -857,8 +861,8 @@
 
   /* chiusura */
   var h2c = new SplitText('#h2c', {type: 'lines', mask: 'lines'});
-  gsap.from(h2c.lines, {yPercent: 110, duration: 1, stagger: .1, ease: 'power4.out', scrollTrigger: {trigger: '#contatti', start: 'top 65%'}});
-  gsap.from('.h2-note', {y: 14, opacity: 0, duration: .7, delay: .5, ease: 'power3.out', scrollTrigger: {trigger: '#contatti', start: 'top 65%'}});
+  gsap.from(h2c.lines, {yPercent: 110, duration: 1, stagger: .1, delay: .4, ease: 'power4.out', scrollTrigger: {trigger: '#contatti', start: 'top 50%', toggleActions: 'play none none reset'}});
+  gsap.from('.h2-note', {y: 14, opacity: 0, duration: .7, delay: .75, ease: 'power3.out', scrollTrigger: {trigger: '#contatti', start: 'top 50%', toggleActions: 'play none none reset'}});
   gsap.from('.giant', {yPercent: 60, ease: 'none', scrollTrigger: {trigger: '.giant-wrap', start: 'top bottom', end: 'max', scrub: true}});
   if(fine){
     document.querySelectorAll('.mag a').forEach(function(b){

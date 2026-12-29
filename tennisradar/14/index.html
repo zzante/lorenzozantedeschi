@@ -97,6 +97,12 @@
     .fine .nota a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
     .fine .nota a:hover{text-decoration-thickness:2px}
     .fine .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    /* invito a 0-45, nel rosso della newsletter */
+    .invito{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;margin-top:24px;padding:26px 28px;border-radius:18px;background:#a62d26;color:#f7f5ed}
+    .invito p{flex:1 1 300px;font-family:var(--display);font-weight:500;font-size:clamp(22px,2.6vw,27px);line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+    .invito span{white-space:nowrap}
+    .invito .btn{background:#f7f5ed;border-color:#f7f5ed;color:#a62d26}
+    .invito .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
     @media (max-width:600px){
       body{font-size:18px;line-height:1.62}
       .nav .brand{font-size:17px}
@@ -224,6 +230,10 @@
     </article>
     <aside class="fine">
       <p class="nota"><span translate="no">Tennis Radar</span> è la newsletter indipendente che ho lanciato il 14 aprile 2025.</p>
+      <div class="invito">
+        <p>Oggi scrivo <span translate="no">0-45</span>, la Newsletter tennis de L’Arena.</p>
+        <a class="btn" href="https://www2.larena.it/newsletter/" target="_blank" rel="noopener">Iscriviti</a>
+      </div>
       <div class="cta">
         <a class="btn fill" href="/tennisradar/15/">Numero successivo: #15</a>
         <a class="btn" href="/tennisradar/13/">Numero precedente: #13</a>
