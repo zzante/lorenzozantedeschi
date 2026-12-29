@@ -257,6 +257,10 @@
     .mag a.ig::before{content:'';position:absolute;inset:-1px;border-radius:50%;background:linear-gradient(45deg,#ffd37a 0%,#ff8ab8 50%,#b19cff 100%);opacity:0;transition:opacity .3s;z-index:-1}
     .mag a.ig:hover{background:transparent;border-color:transparent;color:var(--ink)}
     .mag a.ig:hover::before{opacity:1}
+    /* Mail: carta di cotone. La grana è un rumore illuminato di lato, il colore pieno sotto serve anche al pallino del cursore per riconoscere un fondo chiaro */
+    .mag a.mail::before{content:'';position:absolute;inset:-1px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11 .13' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='1.1' diffuseConstant='1.06' lighting-color='%23f8f4ea'%3E%3CfeDistantLight azimuth='50' elevation='64'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23c)'/%3E%3C/svg%3E") 0 0/300px,#f3eee1;opacity:0;transition:opacity .3s;z-index:-1}
+    .mag a.mail:hover{background:#f3eee1;border-color:transparent;color:var(--ink)}
+    .mag a.mail:hover::before{opacity:1}
     .giant-wrap{margin-top:14vh}
     .giant{font-family:var(--display);font-weight:700;font-size:clamp(44px,9.3vw,150px);line-height:.85;letter-spacing:-.03em;white-space:nowrap;margin:48px 0 -.16em}
 
@@ -311,7 +315,8 @@
       #storie .deck-dots i.on{background:var(--ball)}
       #percorso{grid-template-columns:1fr;gap:30px}
       #percorso h2{position:static}
-      .mag a{width:120px;height:120px}
+      .mag{gap:10px}
+      .mag a{width:calc((100% - 20px) / 3);max-width:120px;height:auto;aspect-ratio:1;font-size:15px}
     }
     @media (max-width:370px){
       .story .txt{padding-top:16px;padding-bottom:18px}
@@ -568,6 +573,7 @@
     <div class="mag">
       <a class="ig" href="https://www.instagram.com/l_zantedeschi" target="_blank" rel="noopener"><span>Instagram</span></a>
       <a href="https://www.linkedin.com/in/lorenzozantedeschi/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+      <a class="mail" href="mailto:lori.zante96@gmail.com"><span>Mail</span></a>
     </div>
     <div class="giant-wrap"><p class="giant" aria-hidden="true"><span>Lorenzo Zantedeschi</span></p></div>
   </section>
@@ -728,7 +734,7 @@
 
   /* manifesto: le righe del claim salgono da una maschera, come il titolo in alto; autoSplit rifà le righe se cambia la larghezza */
   var bigSel = '#manifesto .big', subEl = document.querySelector('#manifesto .sub'), wide = matchMedia('(min-width: 1200px)').matches;
-  SplitText.create(bigSel, {type: 'lines', mask: 'lines', linesClass: 'cl', autoSplit: true, onSplit: function(self){
+  SplitText.create(bigSel, {aria: 'none', type: 'lines', mask: 'lines', linesClass: 'cl', autoSplit: true, onSplit: function(self){
     return gsap.from(self.lines, {yPercent: 110, duration: 1, stagger: .09, ease: 'power4.out', scrollTrigger: {trigger: bigSel, start: 'top 80%'}});
   }});
   /* il paragrafo entra subito dopo il claim, con il trattino lime che si disegna */
