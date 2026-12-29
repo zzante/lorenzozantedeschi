@@ -32,6 +32,7 @@
       --ball:#dcff3b;--fo-yellow:#dce400;
       --z45-red:#a62d26;--terra:#d2592d;--grass:#1f6b3f;--court:#1f4fd8;--petrol:#0f4c5c;--slate:#343c52;
       --display:'Clash Display','Arial Narrow',sans-serif;--text:'Satoshi',system-ui,sans-serif;
+      --cur-scuro:#dcff3b;--cur-chiaro:#d2592d; /* pallino del cursore: sui fondi scuri, sui fondi chiari */
       --ease:cubic-bezier(.22,1,.36,1);
       --gutter:clamp(20px,4vw,64px);
     }
@@ -56,19 +57,30 @@
     body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
     /* cursore */
-    .cur{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:12px;height:12px;border-radius:50%;background:#fff;mix-blend-mode:difference;display:none;opacity:0}
-    /* il solo negativo tinge il pallino (rosa sul verde e sul petrolio): un secondo strato toglie il colore, un terzo alza il contrasto. Tre elementi fratelli, perché uno dentro l'altro non si fonderebbero con la pagina */
-    .cur.grigio{background:#808080;mix-blend-mode:saturation}
-    .cur.luce{background:#fff;mix-blend-mode:overlay}
+    .cur{position:fixed;left:0;top:0;z-index:45;width:0;height:0;pointer-events:none;color:var(--cur-scuro);transition:color .2s;display:none;opacity:0}
+    .cur.chiaro{color:var(--cur-chiaro)}
+    .cur::before,.cur::after{content:'';position:absolute;border-radius:50%;transition:transform .3s var(--ease),opacity .2s,box-shadow .2s}
+    /* alone del colore del fondo: non si vede, ma stacca il pallino dalle lettere del suo stesso colore */
+    .cur::before{left:-6px;top:-6px;width:12px;height:12px;background:currentColor;box-shadow:0 0 0 2px var(--alone,transparent)}
+    /* sui link il pallino si apre in un anello: il testo sotto resta leggibile */
+    .cur::after{left:-18px;top:-18px;width:36px;height:36px;border:2px solid currentColor;transform:scale(.33);opacity:0}
+    .cur.link::before{transform:scale(0)}
+    .cur.link::after{transform:none;opacity:1}
+    /* sulla freccina in alto sparisce: il cerchio si riempie già da sé */
+    .cur.via::before,.cur.via::after{transform:scale(0);opacity:0}
     @media (hover:hover) and (pointer:fine){.cur{display:block}}
 
     /* barra */
     .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--gutter);color:var(--ink);background:var(--paper)}
     .nav .left{display:flex;align-items:center;gap:14px}
     .nav .brand{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
-    .nav .top{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid currentColor;font-size:12px;line-height:1;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s;flex:none;position:relative}
+    .nav .top{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid currentColor;font-size:12px;line-height:1;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,background .25s,visibility 0s .3s;flex:none;position:relative}
     .nav .top::before{content:'';position:absolute;inset:-10px}
-    .nav.scrolled .top{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s,visibility 0s}
+    .nav.scrolled .top{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s,background .25s,visibility 0s}
+    .nav .top span{transition:color .25s,transform .25s}
+    .nav .top:hover{background:currentColor}
+    /* --nav-bg: il colore della barra, che cambia con le sezioni */
+    .nav .top:hover span{color:var(--nav-bg,var(--paper));font-weight:700;transform:scale(1.2)}
     .nav ul{display:flex;gap:28px;font-size:14px;font-weight:500;white-space:nowrap}
     .nav ul a{position:relative;padding:4px 0}
     .nav ul a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
@@ -209,7 +221,7 @@
 </head>
 <body>
 <a class="skip" href="#contenuto" target="_self">Vai al contenuto</a>
-<div class="cur" aria-hidden="true"></div><div class="cur grigio" aria-hidden="true"></div><div class="cur luce" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="left">
@@ -456,15 +468,30 @@
 
   /* cursore */
   if(fine){
-    var cur = document.querySelectorAll('.cur');
+    var cur = document.querySelector('.cur');
     var cx = gsap.quickTo(cur, 'x', {duration: .18, ease: 'power3'}), cy = gsap.quickTo(cur, 'y', {duration: .18, ease: 'power3'});
-    gsap.set(cur, {xPercent: -50, yPercent: -50});
-    var shown = false;
-    window.addEventListener('pointermove', function(e){ if(!shown){ shown = true; gsap.set(cur, {x: e.clientX, y: e.clientY, opacity: 1}); } cx(e.clientX); cy(e.clientY); });
-    function dot(size){ gsap.to(cur, {width: size, height: size, duration: .3, ease: 'power3'}); }
+    var shown = false, px = 0, py = 0, visto = 0;
+    /* il fondo sotto il mouse: rgb del primo elemento pieno risalendo, null su una foto (data-foto: sezione con la foto dietro; data-disegno: immagine sul colore della scheda, vale quello) */
+    function fondo(x, y){
+      for(var e = document.elementFromPoint(x, y); e; e = e.parentElement){
+        if('foto' in e.dataset || (/^(IMG|VIDEO)$/.test(e.tagName) && !('disegno' in e.dataset))) return null;
+        var c = getComputedStyle(e).backgroundColor.match(/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/);
+        if(c && (c[4] === undefined || +c[4] > .5)) return c.slice(1, 4);
+      }
+      return null;
+    }
+    /* dieci volte al secondo, non solo quando il mouse si muove: scorrendo il fondo cambia anche sotto il mouse fermo */
+    gsap.ticker.add(function(t){
+      if(!shown || t - visto < .1) return; visto = t;
+      var f = fondo(px, py);
+      cur.classList.toggle('chiaro', !!f && .2126 * f[0] + .7152 * f[1] + .0722 * f[2] > 128);
+      cur.style.setProperty('--alone', f ? 'rgb(' + f + ')' : 'rgba(11,13,16,.35)');
+    });
+    window.addEventListener('pointermove', function(e){ px = e.clientX; py = e.clientY; if(!shown){ shown = true; gsap.set(cur, {x: px, y: py, opacity: 1}); } cx(px); cy(py); });
     document.querySelectorAll('a, input, button').forEach(function(el){
-      el.addEventListener('pointerenter', function(){ dot(28); });
-      el.addEventListener('pointerleave', function(){ dot(12); });
+      var stato = el.matches('.nav .top') ? 'via' : 'link';
+      el.addEventListener('pointerenter', function(){ cur.classList.add(stato); });
+      el.addEventListener('pointerleave', function(){ cur.classList.remove(stato); });
     });
     document.documentElement.addEventListener('pointerleave', function(){ gsap.to(cur, {opacity: 0, duration: .2}); });
     document.documentElement.addEventListener('pointerenter', function(){ gsap.to(cur, {opacity: 1, duration: .2}); });
@@ -485,7 +512,7 @@
   function setNav(hide){ if(hide === navHidden) return; navHidden = hide; gsap.to(nav, {yPercent: hide ? -120 : 0, duration: .45, ease: 'power3.out', overwrite: 'auto'}); }
   window.addEventListener('scroll', function(){ var y = window.scrollY; nav.classList.toggle('scrolled', y > 80); if(y < 80){ setNav(false); } else if(y > lastY + 6){ setNav(true); } else if(y < lastY - 6){ setNav(false); } lastY = y; }, {passive: true});
   gsap.utils.toArray('[data-bg]').forEach(function(sec){
-    ScrollTrigger.create({trigger: sec, start: 'top 40px', end: 'bottom 40px', onToggle: function(s){ if(s.isActive){ gsap.to(nav, {color: sec.getAttribute('data-fg'), backgroundColor: sec.getAttribute('data-bg'), duration: .4, overwrite: 'auto'}); } }});
+    ScrollTrigger.create({trigger: sec, start: 'top 40px', end: 'bottom 40px', onToggle: function(s){ if(s.isActive){ nav.style.setProperty('--nav-bg', sec.getAttribute('data-bg')); gsap.to(nav, {color: sec.getAttribute('data-fg'), backgroundColor: sec.getAttribute('data-bg'), duration: .4, overwrite: 'auto'}); } }});
   });
 
   /* titoli delle sezioni e righe che entrano */

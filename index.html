@@ -39,6 +39,7 @@
       --z45-red:#a62d26;--wine:#7b2338;--petrol:#0f4c5c;--ace-lime:#d8d84c;--ace-green:#0a3332;--ace-almond:#f8f6e8;--ver-bg:#e6e89a;--tb-cream:#f8f7eb;
       --bg:#0b0d10;--fg:#f3f2ec;
       --display:'Clash Display','Arial Narrow',sans-serif;--text:'Satoshi',system-ui,sans-serif;
+      --cur-scuro:#dcff3b;--cur-chiaro:#d2592d; /* pallino del cursore: sui fondi scuri, sui fondi chiari */
       --ease:cubic-bezier(.22,1,.36,1);
       --gutter:clamp(20px,4vw,64px);
     }
@@ -71,10 +72,17 @@
     html.no-loader #loader{display:none}
 
     /* cursore */
-    .cur{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:12px;height:12px;border-radius:50%;background:#fff;mix-blend-mode:difference;display:none}
-    /* il solo negativo tinge il pallino (rosa sul verde e sul petrolio): un secondo strato toglie il colore, un terzo alza il contrasto. Tre elementi fratelli, perché uno dentro l'altro non si fonderebbero con la pagina */
-    .cur.grigio{background:#808080;mix-blend-mode:saturation}
-    .cur.luce{background:#fff;mix-blend-mode:overlay}
+    .cur{position:fixed;left:0;top:0;z-index:45;width:0;height:0;pointer-events:none;color:var(--cur-scuro);transition:color .2s;display:none}
+    .cur.chiaro{color:var(--cur-chiaro)}
+    .cur::before,.cur::after{content:'';position:absolute;border-radius:50%;transition:transform .3s var(--ease),opacity .2s,box-shadow .2s}
+    /* alone del colore del fondo: non si vede, ma stacca il pallino dalle lettere del suo stesso colore */
+    .cur::before{left:-6px;top:-6px;width:12px;height:12px;background:currentColor;box-shadow:0 0 0 2px var(--alone,transparent)}
+    /* sui link il pallino si apre in un anello: il testo sotto resta leggibile */
+    .cur::after{left:-18px;top:-18px;width:36px;height:36px;border:2px solid currentColor;transform:scale(.33);opacity:0}
+    .cur.link::before{transform:scale(0)}
+    .cur.link::after{transform:none;opacity:1}
+    /* sulla freccina in alto sparisce: il cerchio si riempie già da sé */
+    .cur.via::before,.cur.via::after{transform:scale(0);opacity:0}
     @media (hover:hover) and (pointer:fine){.cur{display:block}}
 
     /* easter egg: la pallina che rimbalza e il nome del canale */
@@ -98,8 +106,8 @@
     .nav.scrolled .top{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s,background .25s,color .25s,visibility 0s}
     .nav .top:hover{background:currentColor}
     /* la freccina piena prende il colore della barra: --nav-bg lo scrive coloriBarra() quando la barra cambia colore */
-    .nav .top span{transition:color .25s}
-    .nav .top:hover span{color:var(--nav-bg,var(--bg))}
+    .nav .top span{transition:color .25s,transform .25s}
+    .nav .top:hover span{color:var(--nav-bg,var(--bg));font-weight:700;transform:scale(1.2)}
     .nav .left{display:flex;align-items:center;gap:14px}
     .nav ul{display:flex;gap:28px;font-size:14px;font-weight:500;white-space:nowrap}
     .nav ul a{position:relative;padding:4px 0}
@@ -372,7 +380,7 @@
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 <div id="loader" aria-hidden="true"><div class="n">0</div></div>
-<div class="cur" aria-hidden="true"></div><div class="cur grigio" aria-hidden="true"></div><div class="cur luce" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="left">
@@ -409,7 +417,7 @@
     </div>
   </section>
 
-  <section id="manifesto" data-bg="#1f6b3f" data-fg="#f3f2ec">
+  <section id="manifesto" data-foto data-bg="#1f6b3f" data-fg="#f3f2ec">
     <picture><source media="(max-width:900px)" srcset="img/centre-court-wimbledon-m.webp" width="900" height="1800"><img class="bg" src="img/centre-court-wimbledon.webp" alt="" width="2000" height="2240" loading="lazy"></picture>
     <p class="big">Se a 19 anni non mi fossi rotto i legamenti della caviglia, ora sarei al <span class="nb">Roland Garros</span> (da spettatore, chiaro). In compenso, sono stato tre volte a Wimbledon.</p>
     <p class="sub">Da sempre appassionato di tennis, nel 2025 ho iniziato a raccontarlo: prima da solo, con <span class="nb" translate="no">Tennis Radar</span>, poi per L’Arena, con <span class="nb" translate="no">0-45</span>. In <span class="nb" translate="no">Ace Cream</span>, l’app del FantaTennis, faccio molto più che scrivere: guido tutti i contenuti, dall’app al blog, dalle newsletter ai video, fino ai format editoriali e con i partner. Da gennaio 2027 il tennis lo racconto anche sul mio profilo Instagram.</p>
@@ -435,7 +443,7 @@
       <article class="panel p-arena">
         <div>
           <p class="tags"><span>Giornale</span></p>
-          <img class="logo-img arena" src="img/larena-logo.webp" alt="L’Arena" width="1200" height="263" loading="lazy">
+          <img data-disegno class="logo-img arena" src="img/larena-logo.webp" alt="L’Arena" width="1200" height="263" loading="lazy">
           <p class="cad">Il quotidiano di Verona</p>
           <p class="desc">Scrivo di tennis anche sul giornale di carta: le interviste e le storie dei circoli escono nelle pagine dello sport.</p>
           <div class="cta"><a class="btn fill" href="https://www.larena.it/" target="_blank" rel="noopener"><span>L’Arena</span></a></div>
@@ -460,14 +468,14 @@
       <article class="panel p-ver">
         <div>
           <p class="tags"><span>Newsletter</span><span>App</span></p>
-          <img class="logo-img ver" src="img/veronica.webp" alt="Veronica, la voce scomoda del tennis" width="1200" height="653" loading="lazy">
+          <img data-disegno class="logo-img ver" src="img/veronica.webp" alt="Veronica, la voce scomoda del tennis" width="1200" height="653" loading="lazy">
           <img class="logo-img verw" src="img/veronica-wordmark.webp" alt="Veronica" width="1150" height="270" loading="lazy">
           <p class="cad">Il mercoledì alle 12</p>
           <!-- PAUSA: riga da togliere quando Veronica riparte, a gennaio 2027 --><p class="pausa">In pausa: torna a gennaio</p>
           <p class="desc">Un’opinione forte a settimana sui temi caldi del circuito. L’editoriale di <span class="nb" translate="no">Ace Cream</span>, su Substack e in app.</p>
           <div class="cta"><a class="btn fill" href="https://veronicaacecream.substack.com" target="_blank" rel="noopener"><span>Iscriviti</span></a><a class="btn" href="https://veronicaacecream.substack.com/archive" target="_blank" rel="noopener"><span>Archivio</span></a></div>
         </div>
-        <figure><img src="img/veronica.webp" alt="Veronica, la voce scomoda del tennis: la mascotte di Ace Cream con la racchetta" width="1200" height="653" loading="lazy"></figure>
+        <figure><img data-disegno src="img/veronica.webp" alt="Veronica, la voce scomoda del tennis: la mascotte di Ace Cream con la racchetta" width="1200" height="653" loading="lazy"></figure>
       </article>
     </div>
     <div class="hbar" aria-hidden="true"><i></i></div>
@@ -596,17 +604,33 @@
   }
 
   /* cursore */
-  var cur = document.querySelectorAll('.cur');
+  var cur = document.querySelector('.cur');
   if(fine && !reduce){
     var cx = gsap.quickTo(cur, 'x', {duration: .18, ease: 'power3'}), cy = gsap.quickTo(cur, 'y', {duration: .18, ease: 'power3'});
     /* il pallino compare al primo movimento del mouse, non fermo nell'angolo */
-    var curOn = false;
-    window.addEventListener('pointermove', function(e){ cx(e.clientX); cy(e.clientY); if(!curOn){ curOn = true; gsap.to(cur, {opacity: 1, duration: .2}); } });
-    gsap.set(cur, {xPercent: -50, yPercent: -50, opacity: 0});
-    function dot(size){ gsap.to(cur, {scale: size / 12, duration: .3, ease: 'power3'}); }
+    var curOn = false, px = 0, py = 0, visto = 0;
+    /* il fondo sotto il mouse: rgb del primo elemento pieno risalendo, null su una foto (data-foto: sezione con la foto dietro; data-disegno: immagine sul colore della scheda, vale quello) */
+    function fondo(x, y){
+      for(var e = document.elementFromPoint(x, y); e; e = e.parentElement){
+        if('foto' in e.dataset || (/^(IMG|VIDEO)$/.test(e.tagName) && !('disegno' in e.dataset))) return null;
+        var c = getComputedStyle(e).backgroundColor.match(/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/);
+        if(c && (c[4] === undefined || +c[4] > .5)) return c.slice(1, 4);
+      }
+      return null;
+    }
+    /* dieci volte al secondo, non solo quando il mouse si muove: scorrendo il fondo cambia anche sotto il mouse fermo */
+    gsap.ticker.add(function(t){
+      if(!curOn || t - visto < .1) return; visto = t;
+      var f = fondo(px, py);
+      cur.classList.toggle('chiaro', !!f && .2126 * f[0] + .7152 * f[1] + .0722 * f[2] > 128);
+      cur.style.setProperty('--alone', f ? 'rgb(' + f + ')' : 'rgba(11,13,16,.35)');
+    });
+    window.addEventListener('pointermove', function(e){ px = e.clientX; py = e.clientY; cx(px); cy(py); if(!curOn){ curOn = true; gsap.to(cur, {opacity: 1, duration: .2}); } });
+    gsap.set(cur, {opacity: 0});
     document.querySelectorAll('a, button').forEach(function(el){
-      el.addEventListener('pointerenter', function(){ dot(28); });
-      el.addEventListener('pointerleave', function(){ dot(12); });
+      var stato = el.matches('.nav .top') ? 'via' : 'link';
+      el.addEventListener('pointerenter', function(){ cur.classList.add(stato); });
+      el.addEventListener('pointerleave', function(){ cur.classList.remove(stato); });
     });
     document.documentElement.addEventListener('pointerleave', function(){ gsap.to(cur, {opacity: 0, duration: .2}); });
     document.documentElement.addEventListener('pointerenter', function(){ gsap.to(cur, {opacity: 1, duration: .2}); });
