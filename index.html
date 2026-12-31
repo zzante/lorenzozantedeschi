@@ -25,12 +25,7 @@
   <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="192x192">
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://api.fontshare.com">
-  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <!-- Un link per carattere: con due f[] nella stessa richiesta Fontshare rende solo il primo. Satoshi è il file variabile (pesi da 300 a 900). -->
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" rel="stylesheet">
+  <link href="/font/caratteri.css" rel="stylesheet">
   <style>
     /* Lorenzo Zantedeschi · lorenzozantedeschi.it · v4 "Night session". GSAP + ScrollTrigger + SplitText + Lenis da CDN. */
     :root{
@@ -264,6 +259,9 @@
     .mag a.mail::before{content:'';position:absolute;inset:-1px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11 .13' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='1.1' diffuseConstant='1.06' lighting-color='%23f8f4ea'%3E%3CfeDistantLight azimuth='50' elevation='64'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23c)'/%3E%3C/svg%3E") 0 0/300px,#f3eee1;opacity:0;transition:opacity .3s;z-index:-1}
     .mag a.mail:hover{background:#f3eee1;border-color:transparent;color:var(--ink)}
     .mag a.mail:hover::before{opacity:1}
+    .legal{margin-top:40px;font-size:14px}
+    .legal a{display:inline-block;padding:10px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+    .legal a:hover{text-decoration-thickness:2px}
     .giant-wrap{margin-top:14vh}
     .giant{font-family:var(--display);font-weight:700;font-size:clamp(44px,9.3vw,150px);line-height:.85;letter-spacing:-.03em;white-space:nowrap;margin:48px 0 -.16em}
 
@@ -576,18 +574,19 @@
     <div class="mag">
       <a class="ig" href="https://www.instagram.com/l_zantedeschi" target="_blank" rel="noopener"><span>Instagram</span></a>
       <a href="https://www.linkedin.com/in/lorenzozantedeschi/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
-      <a class="mail" href="mailto:lori.zante96@gmail.com"><span>Mail</span></a>
+      <a class="mail" href="mailto:ciao@lorenzozantedeschi.it"><span>Mail</span></a>
     </div>
+    <p class="legal"><a href="/privacy/">Privacy</a></p>
     <div class="giant-wrap"><p class="giant" aria-hidden="true"><span>Lorenzo Zantedeschi</span></p></div>
   </section>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="/js/gsap-3.13.0/gsap.min.js"></script>
+<script src="/js/gsap-3.13.0/ScrollTrigger.min.js"></script>
+<script src="/js/gsap-3.13.0/SplitText.min.js"></script>
+<script src="/js/gsap-3.13.0/Draggable.min.js"></script>
+<script src="/js/gsap-3.13.0/InertiaPlugin.min.js"></script>
+<script src="/js/lenis-1.3.4/lenis.min.js"></script>
 <script>
 (function(){
   if(!window.gsap){document.documentElement.classList.add('no-js','no-loader','static');return;}

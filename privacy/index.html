@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Lorenzo Zantedeschi</title>
+  <meta name="description" content="Quali dati passano quando apri lorenzozantedeschi.it, chi li tratta e come farli cancellare.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://lorenzozantedeschi.it/privacy/">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link href="/font/caratteri.css" rel="stylesheet">
+  <style>
+    :root{--ink:#0b0d10;--paper:#f3f2ec;--grigio:#63625c;--ball:#dcff3b;--accento:#0b0d10;
+      --display:'Clash Display','Arial Narrow',sans-serif;--text:'Satoshi',system-ui,sans-serif;
+      --ease:cubic-bezier(.22,1,.36,1);--gutter:clamp(20px,4vw,64px);--col:680px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-text-size-adjust:100%;color-scheme:light;touch-action:manipulation;scroll-padding-top:76px}
+    a,button{touch-action:manipulation}
+    body{background:var(--paper);color:var(--ink);font-family:var(--text);font-size:19px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    img,video{display:block;max-width:100%;height:auto}
+    :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+    .skip{position:fixed;left:12px;top:-64px;z-index:120;padding:10px 14px;border-radius:8px;background:var(--paper);color:var(--ink);font-weight:600;font-size:14px;transition:top .2s}
+    .skip:focus{top:12px}
+    .nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--gutter);min-height:60px;background:var(--ink);color:var(--paper)}
+    .nav a{text-decoration:none;padding:14px 0}
+    .nav .brand{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+    .nav .back{position:relative;font-size:14px;font-weight:500;white-space:nowrap}
+    .nav .back::after{content:'';position:absolute;left:0;right:0;bottom:12px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+    .nav .back:hover::after{transform:scaleX(1);transform-origin:left}
+    .testa{background:var(--accento);color:var(--paper);padding:clamp(52px,9vw,112px) var(--gutter) clamp(40px,6vw,72px)}
+    .testa > *{max-width:var(--col);margin-left:auto;margin-right:auto}
+    .testa .k{font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--ball)}
+    .testa h1{margin-top:16px;font-family:var(--display);font-weight:600;font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+    .testa .sub{margin-top:20px;font-family:var(--display);font-weight:500;font-size:clamp(20px,2.4vw,26px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+    .btn{display:inline-flex;align-items:center;padding:15px 24px;border-radius:28px;border:1px solid currentColor;font-weight:600;font-size:15px;line-height:1.3;text-decoration:none;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+    .btn.fill{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+    .btn.fill:hover{background:var(--accento);border-color:var(--accento)}
+    .btn:not(.fill):hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+    .testa{--accento:var(--ink)}
+    .testa h1{font-size:clamp(48px,9vw,96px);line-height:.95}
+    .testo{max-width:calc(var(--col) + 2 * var(--gutter));margin:0 auto;padding:clamp(36px,6vw,64px) var(--gutter) clamp(56px,8vw,96px)}
+    .testo:focus{outline:none}
+    .testo p,.testo ul{margin-top:.9em;text-wrap:pretty}
+    .testo h2{margin-top:2em;font-family:var(--display);font-weight:600;font-size:clamp(24px,3.2vw,32px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+    .testo > h2:first-child{margin-top:0}
+    .testo ul{padding-left:1.15em}
+    .testo li{margin-top:.6em}
+    .testo a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+    .z{white-space:nowrap}
+    .testo a:hover{text-decoration-thickness:2px}
+    @media (max-width:600px){
+      body{font-size:18px;line-height:1.62}
+      .nav .brand{font-size:17px}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#testo">Vai al testo</a>
+  <header class="nav">
+    <a class="brand" href="/">Lorenzo Zantedeschi</a>
+    <a class="back" href="/">Torna alla home</a>
+  </header>
+  <main>
+    <header class="testa">
+      <p class="k">Aggiornata il 31 dicembre 2026</p>
+      <h1>Privacy</h1>
+      <p class="sub">Questo sito non ha cookie, pubblicità o moduli da compilare. Qualche dato passa comunque quando apri una pagina: qui c’è scritto quale, a chi arriva e perché.</p>
+    </header>
+    <div class="testo" id="testo" tabindex="-1">
+      <h2>Chi risponde dei tuoi dati</h2>
+      <p>Il titolare del trattamento sono io, Lorenzo Zantedeschi. Per qualsiasi domanda scrivimi a <a href="mailto:ciao@lorenzozantedeschi.it">ciao@lorenzozantedeschi.it</a>.</p>
+
+      <h2>Quando apri una pagina</h2>
+      <p>Per mandarti una pagina serve il tuo indirizzo IP. Insieme all’IP passano l’ora della visita, la pagina richiesta e il tipo di browser e di dispositivo. Li ricevono i due servizi che fanno funzionare il sito:</p>
+      <ul>
+        <li><strong>GitHub</strong> ospita le pagine e registra l’indirizzo IP di chi le visita, per sicurezza (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">informativa di GitHub</a>).</li>
+        <li><strong>Cloudflare</strong> protegge il sito e lo rende più veloce: tutte le richieste passano dai suoi server (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">informativa di Cloudflare</a>).</li>
+      </ul>
+      <p>La base giuridica è il mio legittimo interesse a far funzionare il sito e a tenerlo sicuro (articolo 6, paragrafo 1, lettera f del GDPR). Senza questi dati la pagina non può arrivarti. Io non ne tengo copia: per quanto tempo restano lo decide ogni servizio, con le regole della sua informativa.</p>
+      <p>Da Cloudflare e da Google Search Console leggo quante visite riceve il sito, quali pagine vengono aperte e con quali ricerche ci si arriva. Non uso questi numeri per risalire a una persona, non creo profili e non vendo dati a nessuno.</p>
+
+      <h2>Cookie</h2>
+      <p>Il sito non usa cookie. La home salva nel tuo browser una sola annotazione tecnica, per non farti rivedere ogni volta il punteggio che sale da 0 a 45. A me non arriva, e si cancella quando chiudi la scheda. Per questo non trovi nessun banner da accettare.</p>
+
+      <h2>Se mi scrivi</h2>
+      <p>Uso il tuo indirizzo e quello che mi racconti solo per risponderti. La base giuridica è il mio legittimo interesse a farlo oppure, se parliamo di lavoro, la preparazione di un accordo (articolo 6, paragrafo 1, lettere f e b del GDPR). Il messaggio passa da Cloudflare, che lo inoltra alla mia casella su Gmail, quindi anche da Google (<a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener">informativa di Google</a>). Lo tengo finché serve alla conversazione o al lavoro che ne nasce, e se mi chiedi di cancellarlo prima lo faccio, salvo obblighi di legge.</p>
+
+      <h2>Quando esci dal sito</h2>
+      <p>Molti link portano fuori, per esempio a Instagram, LinkedIn, L’Arena e Substack. Quelli dell’archivio di <span class="z" translate="no">0-45</span> passano da TinyURL, che conta i clic. Se ti iscrivi a <span class="z" translate="no">0-45</span> o a Veronica, l’indirizzo lo lasci sulle loro pagine. Da lì in poi valgono le informative di quei siti.</p>
+
+      <h2>Dati fuori dall’Unione europea</h2>
+      <p>GitHub, Cloudflare e Google sono società statunitensi e aderiscono al Data Privacy Framework, l’accordo fra Unione europea e Stati Uniti sui dati personali.</p>
+
+      <h2>I tuoi diritti</h2>
+      <p>Puoi chiedermi di vedere i dati che ho su di te, di correggerli, di cancellarli o di limitarne l’uso, e puoi opporti al trattamento. Sono i diritti previsti dagli articoli da 15 a 22 del GDPR, e basta una mail. Se la mia risposta non ti convince, puoi fare reclamo al <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+
+      <h2>Se qualcosa cambia</h2>
+      <p>Aggiorno questa pagina e la data che trovi in alto.</p>
+    </div>
+  </main>
+</body>
+</html>

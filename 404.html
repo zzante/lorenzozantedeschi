@@ -9,9 +9,7 @@
   <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="192x192">
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://api.fontshare.com">
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet">
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" rel="stylesheet">
+  <link href="/font/caratteri.css" rel="stylesheet">
   <style>
     :root{--ink:#0b0d10;--paper:#f3f2ec;--paper-2:#b9b8b0;--ball:#dcff3b;--display:'Clash Display',sans-serif;--text:'Satoshi',system-ui,sans-serif;--gutter:clamp(20px,4vw,64px)}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -29,6 +27,8 @@
     @keyframes up{from{opacity:0;transform:translateY(16px)}}
     .btn{display:inline-flex;justify-self:start;margin-top:32px;padding:16px 24px;border-radius:999px;background:var(--ball);color:var(--ink);font-weight:600;text-decoration:none;animation:up .8s .7s cubic-bezier(.22,1,.36,1) both;transition:transform .3s}
     .btn:hover{transform:translateY(-2px)}
+    footer{padding:0 var(--gutter) 24px;font-size:14px}
+    footer a{display:inline-block;padding:12px 0;color:var(--paper-2);text-underline-offset:.2em}
     @media (prefers-reduced-motion:reduce){*{animation:none!important}}
   </style>
 </head>
@@ -40,5 +40,6 @@
     <p>Palla fuori di un metro. La pagina che cerchi non esiste o è stata spostata.</p>
     <a class="btn" href="/">Torna in campo</a>
   </main>
+  <footer><a href="/privacy/">Privacy</a></footer>
 </body>
 </html>

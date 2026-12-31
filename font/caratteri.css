@@ -1,0 +1,7 @@
+/* Caratteri del sito, ospitati qui e non caricati da Fontshare.
+   File ufficiali di fontshare.com, non modificati. Indian Type Foundry, ITF Free Font License: https://www.fontshare.com/licenses/itf-ffl */
+@font-face{font-family:'Clash Display';src:url('/font/clash-display-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Clash Display';src:url('/font/clash-display-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Clash Display';src:url('/font/clash-display-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Satoshi';src:url('/font/satoshi-variabile.woff2') format('woff2');font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Satoshi';src:url('/font/satoshi-variabile-corsivo.woff2') format('woff2');font-weight:300 900;font-style:italic;font-display:swap}
